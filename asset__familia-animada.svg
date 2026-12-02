@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Familia unida y sonriente</title>
+  <desc id="desc">Ilustración animada de dos adultos abrazando a su hija.</desc>
+  <defs>
+    <linearGradient id="shirtDad" x1="150" y1="230" x2="300" y2="510" gradientUnits="userSpaceOnUse"><stop stop-color="#F7FBFF"/><stop offset="1" stop-color="#B8D2E6"/></linearGradient>
+    <linearGradient id="shirtMom" x1="320" y1="250" x2="450" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#22C5B5"/><stop offset="1" stop-color="#087E91"/></linearGradient>
+    <linearGradient id="shirtChild" x1="180" y1="385" x2="340" y2="530" gradientUnits="userSpaceOnUse"><stop stop-color="#F9C95C"/><stop offset="1" stop-color="#F29A4A"/></linearGradient>
+    <linearGradient id="skinDad" x1="198" y1="94" x2="271" y2="208" gradientUnits="userSpaceOnUse"><stop stop-color="#F6C49D"/><stop offset="1" stop-color="#D8916E"/></linearGradient>
+    <linearGradient id="skinMom" x1="330" y1="102" x2="394" y2="211" gradientUnits="userSpaceOnUse"><stop stop-color="#F6CCAA"/><stop offset="1" stop-color="#D99B79"/></linearGradient>
+    <linearGradient id="skinKid" x1="202" y1="274" x2="271" y2="385" gradientUnits="userSpaceOnUse"><stop stop-color="#F6C7A3"/><stop offset="1" stop-color="#D89170"/></linearGradient>
+    <filter id="softShadow" x="22" y="20" width="478" height="540" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <ellipse cx="268" cy="520" rx="180" ry="22" fill="#102B4A" opacity=".12" filter="url(#softShadow)"/>
+  <path d="M63 351c-27-80 12-179 92-218 95-46 234-27 290 56 46 69 30 165-20 219-72 78-324 81-362-57Z" fill="#EAF6F8"/>
+  <path d="M81 382c-28-18-42-48-35-70 6-18 28-25 46-14 15 9 20 28 18 44 16-15 34-17 44-5 14 17-3 42-29 53-18 8-32 3-44-8Z" fill="#18BDAE" opacity=".15"/>
+  <g class="family-breathe">
+    <!-- Padre: cuerpo y brazo que rodea a la madre -->
+    <path d="M131 276c15-35 47-54 88-55 48-1 81 22 94 64l36 175H98l33-184Z" fill="url(#shirtDad)" stroke="#A6C4D8" stroke-width="3"/>
+    <path d="M155 282c45 43 111 62 172 42 29-10 48-31 65-58 12-20 36-24 49-10 15 16 6 39-9 58-37 47-85 75-145 79-74 5-139-26-178-80-14-20-9-42 8-50 15-7 29 4 38 19Z" fill="url(#skinDad)" stroke="#C98061" stroke-width="3" class="dad-hug-arm"/>
+    <!-- Madre -->
+    <path d="M307 285c13-39 45-62 85-61 40 1 71 24 81 63l20 170H279l28-172Z" fill="url(#shirtMom)" stroke="#087E91" stroke-width="3"/>
+    <path d="M341 302c-18 45-19 93-2 143" stroke="#7DE0D3" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <path d="M320 358c-27 32-57 48-91 47-23-1-34 14-27 29 6 13 22 18 41 15 43-5 79-25 109-59" fill="url(#skinMom)" stroke="#C98768" stroke-width="3" class="mom-hug-arm"/>
+    <!-- Cabeza del padre -->
+    <g class="dad-head">
+      <path d="M184 130c-2-51 26-83 70-82 47 1 70 37 62 91l-12 49c-8 28-32 45-60 42-31-3-52-26-55-57l-5-43Z" fill="url(#skinDad)"/>
+      <path d="M183 137c-13-54 14-101 66-105 41-4 72 20 78 63-16-14-32-19-50-19-27 0-43-12-55-26-5 19-18 32-38 39l-1 48Z" fill="#253246"/>
+      <path d="M198 139c15-8 29-8 41-1M259 137c12-7 25-6 37 2" stroke="#563B35" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="220" cy="145" rx="4" ry="5" fill="#263749"/><ellipse cx="276" cy="145" rx="4" ry="5" fill="#263749"/>
+      <path d="M232 180c13 10 29 11 42 1" stroke="#9D514D" stroke-width="4" stroke-linecap="round" class="dad-smile"/>
+      <path d="M242 151c-2 12-4 19-1 22 3 3 8 3 11 1" stroke="#C47A60" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <!-- Cabeza de la madre -->
+    <g class="mom-head">
+      <path d="M313 137c1-51 26-83 67-83 44 0 68 34 66 81l-3 63c-2 37-27 63-63 63-37 0-63-27-64-64l-3-60Z" fill="#241D25"/>
+      <path d="M329 132c1-36 19-59 50-59 32 0 50 24 49 58l-2 63c-2 31-20 49-48 49-28 0-47-19-48-50l-1-61Z" fill="url(#skinMom)"/>
+      <path d="M319 146c-6-52 13-95 60-101 39-5 67 18 72 59-21-11-36-26-46-42-9 23-31 36-68 42l-2 44-16-2Z" fill="#241D25"/>
+      <path d="M335 145c11-6 23-6 33 0M384 145c10-6 22-5 32 1" stroke="#543A38" stroke-width="3.5" stroke-linecap="round"/>
+      <ellipse cx="353" cy="153" rx="3.7" ry="4.6" fill="#253445"/><ellipse cx="401" cy="153" rx="3.7" ry="4.6" fill="#253445"/>
+      <path d="M359 187c12 11 27 11 39 0" stroke="#A84F58" stroke-width="4" stroke-linecap="round" class="mom-smile"/>
+      <path d="M377 160c-2 9-4 16-2 19 2 3 7 3 10 1" stroke="#C88167" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Hija al frente -->
+    <path d="M130 405c12-39 44-62 88-62 43 0 76 25 87 64l22 104H104l26-106Z" fill="url(#shirtChild)" stroke="#E18A41" stroke-width="3"/>
+    <path d="M148 417c30 31 91 43 139 20" stroke="#FFE29B" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+    <g class="kid-head">
+      <path d="M162 327c0-44 25-73 65-73 42 0 66 30 64 74l-3 41c-2 34-25 57-61 57-35 0-59-24-62-57l-3-42Z" fill="#6B4435"/>
+      <path d="M178 326c0-31 18-52 48-52 31 0 49 22 48 53l-2 40c-2 26-18 43-46 43-27 0-44-18-46-43l-2-41Z" fill="url(#skinKid)"/>
+      <path d="M165 326c-5-40 14-75 56-78 32-2 59 18 68 51-20-4-34-16-43-29-12 18-36 27-78 27l-3 31-13-2Z" fill="#6B4435"/>
+      <path d="M187 336c8-5 17-5 25 0M231 336c8-5 17-4 25 1" stroke="#65453B" stroke-width="3" stroke-linecap="round"/>
+      <ellipse cx="199" cy="343" rx="3.5" ry="4.5" fill="#27394A"/><ellipse cx="243" cy="343" rx="3.5" ry="4.5" fill="#27394A"/>
+      <path d="M201 368c12 12 29 12 41 0" stroke="#A74F52" stroke-width="4" stroke-linecap="round" class="kid-smile"/>
+      <path d="M213 350c-1 7-3 12-1 15 2 2 6 2 8 0" stroke="#C78168" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Mano visible sobre el hombro de la niña -->
+    <path d="M291 400c13-8 25-4 30 6 5 9 0 20-10 25l-24 9c-10 4-20-2-21-12-2-10 8-21 25-28Z" fill="url(#skinMom)" stroke="#C98768" stroke-width="2.5" class="mom-hand"/>
+    <path d="M203 507c36 17 88 17 125 0" stroke="#D9EAF1" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+  </g>
+  <g class="sparkle" fill="#F1B94E"><path d="m453 228 5 15 15 5-15 5-5 15-5-15-15-5 15-5 5-15Z"/><circle cx="90" cy="244" r="5"/><circle cx="433" cy="340" r="4"/></g>
+  <style>
+    .family-breathe{transform-box:fill-box;transform-origin:center bottom;animation:breathe 5s ease-in-out infinite}
+    .dad-head{transform-box:fill-box;transform-origin:50% 88%;animation:nod-left 6s ease-in-out infinite}
+    .mom-head{transform-box:fill-box;transform-origin:50% 90%;animation:nod-right 6s ease-in-out infinite}
+    .kid-head{transform-box:fill-box;transform-origin:50% 90%;animation:kid-bob 3.6s ease-in-out infinite}
+    .dad-hug-arm{transform-box:fill-box;transform-origin:12% 22%;animation:hug 5s ease-in-out infinite}
+    .mom-hug-arm,.mom-hand{transform-box:fill-box;transform-origin:10% 20%;animation:hug 5s ease-in-out infinite reverse}
+    .sparkle{animation:twinkle 2.8s ease-in-out infinite}
+    @keyframes breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.006)}}
+    @keyframes nod-left{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.3deg)}}
+    @keyframes nod-right{0%,100%{transform:rotate(0)}50%{transform:rotate(1.2deg)}}
+    @keyframes kid-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @keyframes hug{0%,100%{transform:rotate(0)}50%{transform:rotate(-1.3deg)}}
+    @keyframes twinkle{0%,100%{opacity:.4}50%{opacity:1}}
+    @media(prefers-reduced-motion:reduce){.family-breathe,.dad-head,.mom-head,.kid-head,.dad-hug-arm,.mom-hug-arm,.mom-hand,.sparkle{animation:none!important}}
+  </style>
+</svg>
