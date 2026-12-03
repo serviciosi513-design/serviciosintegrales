@@ -1,0 +1,5 @@
+SERVICIOS INTEGRALES — PAQUETE PLANO
+
+Para ver el sitio localmente, extrae todos los archivos de este ZIP en una misma carpeta y ejecuta iniciar-pagina.bat. Requiere Node.js.
+
+La página principal es index.html. Los enlaces a sitios externos requieren conexión a Internet.
