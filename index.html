@@ -79,11 +79,13 @@
 
   <main>
     <section class="hero" id="inicio">
-      <img class="hero-family" src="asset__caratula_1_1800x700.webp" alt="Familia abrazándose" fetchpriority="high">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="asset__caratula_1_1800x700.webp" aria-label="Video familiar de bienvenida">
+        <source src="asset__familia-hero.mp4" type="video/mp4">
+      </video>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-copy">
         <h1>Tu seguridad social,<br>con <em>asesoría</em> clara y<br><em>personalizada.</em></h1>
-        <span class="eyebrow">⌖ ARMENIA, QUINDÍO · ASESORÍA EN SEGURIDAD SOCIAL</span>
+        <span class="eyebrow">⌖ COBERTURA EN TODO EL PAÍS · ASESORÍA EN SEGURIDAD SOCIAL</span>
       </div>
     </section>
     <section class="benefits" id="beneficios" aria-label="Nuestros beneficios">
@@ -101,6 +103,25 @@
           <article class="stat-card"><span class="stat-number" data-count="6">0</span><p>Sedes de atención</p><small>En puntos cercanos para ti</small></article>
           <article class="stat-card"><span class="stat-number" data-count="5">0</span><p>Ciudades</p><small>Itagüí, Bogotá, Armenia, Manizales y Pereira</small></article>
           <article class="stat-card"><span class="stat-number" data-count="5">0</span><p>Áreas de orientación</p><small>EPS, traslados, ARL, pensiones y cajas</small></article>
+        </div>
+      </div>
+    </section>
+    <section class="location-showcase" aria-labelledby="locations-title">
+      <div class="location-showcase-heading"><span class="eyebrow">ATENCIÓN PRESENCIAL</span><h2 id="locations-title">Algunas de nuestras sedes</h2><p>Selecciona una sede para abrir su ubicación en Google Maps.</p></div>
+      <div class="location-marquee" aria-label="Carrusel de sedes">
+        <div class="location-marquee-track">
+          <div class="location-marquee-group">
+            <a class="location-showcase-card" href="https://maps.app.goo.gl/wyiJF9q3mJzUWV769" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Armenia Norte en Google Maps"><img src="asset__locations__sede-armenia.jpg" alt="Sede Armenia" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Armenia</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://www.google.com/maps/search/?api=1&amp;query=Cra+52D+%2376-67+Local+1173+Centro+Comercial+Platino+Plaza+Centro+de+la+Moda+Itag%C3%BC%C3%AD+Antioquia" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Itagüí en Google Maps"><img src="asset__locations__sede-itagui.jpg" alt="Sede Itagüí" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Itagüí</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+19+%235-73+Local+207B+Centro+Empresarial+Plazoleta+Pereira+Risaralda+Colombia" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Pereira en Google Maps"><img src="asset__locations__sede-pereira.png" alt="Sede Pereira" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+22+%2329-29+Centro+Comercial+Parque+Caldas+Local+PB7+Manizales+Colombia" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Manizales en Google Maps"><img src="asset__locations__sede-manizales.jpg" alt="Sede Manizales" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Manizales</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
+          </div>
+          <div class="location-marquee-group" aria-hidden="true">
+            <a class="location-showcase-card" href="https://maps.app.goo.gl/wyiJF9q3mJzUWV769" tabindex="-1"><img src="asset__locations__sede-armenia.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Armenia</strong><span>Ver ubicación <b>↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://www.google.com/maps/search/?api=1&amp;query=Cra+52D+%2376-67+Local+1173+Centro+Comercial+Platino+Plaza+Centro+de+la+Moda+Itag%C3%BC%C3%AD+Antioquia" tabindex="-1"><img src="asset__locations__sede-itagui.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Itagüí</strong><span>Ver ubicación <b>↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+19+%235-73+Local+207B+Centro+Empresarial+Plazoleta+Pereira+Risaralda+Colombia" tabindex="-1"><img src="asset__locations__sede-pereira.png" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira</strong><span>Ver ubicación <b>↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+22+%2329-29+Centro+Comercial+Parque+Caldas+Local+PB7+Manizales+Colombia" tabindex="-1"><img src="asset__locations__sede-manizales.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Manizales</strong><span>Ver ubicación <b>↗</b></span></span></a>
+          </div>
         </div>
       </div>
     </section>
@@ -184,29 +205,35 @@
       </div>
     </section>
 
-    <section class="parallax-location" id="ubicacion" aria-label="Visítanos en Armenia Norte">
-  <div class="parallax-scene" data-parallax-scene>
-    <div class="parallax-visuals">
-      <div class="parallax-layers" data-parallax-layers>
-        <img class="parallax-layer-img parallax-layer-bg" src="asset__parallax__centro_comercial.webp" alt="" width="1600" height="900" data-parallax-layer="1" fetchpriority="high">
-        <div class="parallax-layer-title" data-parallax-layer="2"><img class="parallax-title-img" src="asset__parallax__texto_visitanos_transparent.webp" alt="Visítanos" width="818" height="141"></div>
-        <div class="parallax-layer-fg-wrap" data-parallax-layer="3"><img class="parallax-layer-fg-img" src="asset__parallax__hombre_y_mujer_transparent.webp" alt="Asesores de Servicios Integrales" width="287" height="500"></div>
+        <section class="locations-explorer" id="ubicacion" aria-labelledby="locations-explorer-title">
+      <img class="locations-people-backdrop" src="asset__original-pages__afiliaciones_sede.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      <div class="locations-explorer-inner">
+        <header class="locations-explorer-heading"><span class="eyebrow">ATENCIÓN PRESENCIAL</span><h2 id="locations-explorer-title">Estamos cerca de ti</h2><p>Tenemos seis puntos de atención en cinco ciudades. Selecciona un pin para ver los datos de cada sede.</p></header>
+        <div class="locations-explorer-grid">
+          <div class="colombia-map-card">
+            <div class="colombia-map-topline"><span>6 SEDES · 5 CIUDADES</span><span class="map-live-dot" aria-hidden="true"></span></div>
+            <div class="colombia-map" role="group" aria-label="Selecciona una ciudad en el mapa">
+              <svg class="colombia-map-shape" viewBox="0 0 420 500" role="img" aria-label="Mapa ilustrado de Colombia">
+                <defs><linearGradient id="colombia-fill" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d9f3f2"/><stop offset="1" stop-color="#dbeafe"/></linearGradient></defs>
+                <path d="M87 42 120 26 150 33 172 51 199 40 224 52 247 44 273 52 302 45 330 57 356 61 379 78 361 98 350 126 331 150 340 174 322 201 335 226 320 251 336 278 315 303 322 329 300 348 303 374 282 394 270 423 246 441 229 463 202 450 184 426 163 408 154 381 132 365 117 340 102 316 87 300 82 271 69 250 78 228 59 210 68 188 54 169 66 147 59 124 75 106 73 84 90 69Z" fill="url(#colombia-fill)" stroke="#8dbbd7" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M106 140c36 27 67 31 101 20 39-13 73-8 111 11M88 221c34 22 58 41 80 71 22 31 52 49 91 56M146 86c-3 40 8 77 31 110 19 28 24 59 20 94M281 91c-16 30-25 56-21 83 5 35 24 60 41 89" fill="none" stroke="#b6d5e5" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+              </svg>
+              <button class="city-pin pin-itagui" type="button" data-city-select="itagui" aria-pressed="false"><span class="city-pin-dot" aria-hidden="true">●</span><span>Itagüí</span></button>
+              <button class="city-pin pin-bogota" type="button" data-city-select="bogota" aria-pressed="false"><span class="city-pin-dot" aria-hidden="true">●</span><span>Bogotá</span></button>
+              <button class="city-pin pin-manizales" type="button" data-city-select="manizales" aria-pressed="false"><span class="city-pin-dot" aria-hidden="true">●</span><span>Manizales</span></button>
+              <button class="city-pin pin-pereira" type="button" data-city-select="pereira" aria-pressed="false"><span class="city-pin-dot" aria-hidden="true">●</span><span>Pereira</span></button>
+              <button class="city-pin pin-armenia-centro" type="button" data-city-select="armenia-centro" aria-pressed="false"><span class="city-pin-dot" aria-hidden="true">●</span><span>Armenia Centro</span></button>
+              <button class="city-pin pin-armenia-norte is-selected" type="button" data-city-select="armenia-norte" aria-pressed="true"><span class="city-pin-dot" aria-hidden="true">●</span><span>Armenia Norte</span></button>
+            </div>
+            <p class="map-hint"><span aria-hidden="true">✦</span> Toca un pin para explorar la sede</p>
+          </div>
+          <article class="selected-location-card" aria-live="polite" aria-atomic="true">
+            <div class="selected-location-photo"><img id="selected-location-image" src="asset__locations__sede-armenia.jpg" alt="Fachada de la sede Armenia Norte" loading="lazy" decoding="async"><span class="selected-location-tag"><span class="map-live-dot" aria-hidden="true"></span> SEDE SELECCIONADA</span></div>
+            <div class="selected-location-info"><span class="eyebrow">TE ESPERAMOS</span><h3 id="selected-location-name">Armenia · Norte</h3><p id="selected-location-address">Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío</p><a id="selected-location-phone" class="selected-location-phone" href="tel:+573160657164">☎ <span>316 065 7164</span></a><div class="selected-location-actions"><a id="selected-location-whatsapp" class="location-whatsapp-link" href="https://wa.me/573160657164" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a><a id="selected-location-map" class="location-map-link" href="https://maps.app.goo.gl/wyiJF9q3mJzUWV769" target="_blank" rel="noopener noreferrer">Cómo llegar <span aria-hidden="true">↗</span></a></div></div>
+          </article>
+        </div>
       </div>
-      <div class="parallax-fade" aria-hidden="true"></div>
-      <div class="parallax-black-line" aria-hidden="true"></div>
-    </div>
-    <span class="parallax-scroll-hint" aria-hidden="true">DESLIZA PARA DESCUBRIR <b>↓</b></span>
-  </div>
-  <div class="parallax-content">
-    <span class="eyebrow light">ATENCIÓN PRESENCIAL EN ARMENIA</span>
-    <h2>Sede Armenia Norte · Edificio 1A</h2>
-    <p>Visítanos en el primer piso. Estamos en la Calle 19 #12-41, Armenia, Quindío.</p>
-    <div class="parallax-actions">
-      <a class="button button-light" href="https://maps.app.goo.gl/wyiJF9q3mJzUWV769" target="_blank" rel="noreferrer">Cómo llegar <span>↗</span></a>
-      <a class="parallax-phone" href="tel:+573160657164">Llamar: 316 065 7164</a>
-    </div>
-  </div>
-</section>
+    </section>
 
     <section class="inquiry-section section" id="consulta">
       <div class="inquiry-intro"><span class="eyebrow">CONTACTO DIRECTO</span><h2>¿Tienes una consulta específica?</h2><p>Diligencia este formulario y genera tu mensaje estructurado para iniciar la atención por WhatsApp.</p></div>
@@ -230,7 +257,7 @@
     <div class="footer-main"><div class="footer-about"><a class="brand footer-brand" href="#inicio"><img class="brand-logo" src="asset__servicios-integrales-logo-nuevo.png" alt="Logo de Servicios Integrales"></a><p>Orientación y acompañamiento en trámites relacionados con la seguridad social. Asesoría clara y personalizada para trabajadores y familias.</p><p class="disclaimer">SERVICIOS INTEGRALES es un establecimiento de asesoría independiente. No somos una EPS, ARL ni entidad pública. La orientación no garantiza aprobación ni resultados de trámites.</p></div>
       <div><h3>Servicios de orientación</h3><a href="traslados-eps-armenia.html">Traslados de EPS</a><a href="afiliacion-eps-armenia.html">Afiliaciones a EPS</a><a href="afiliacion-arl-armenia.html">Afiliación y asesoría en ARL</a><a href="afiliacion-pension-armenia.html">Afiliación y asesoría en pensiones</a><a href="caja-compensacion-armenia.html">Cajas de compensación familiar</a><a href="#servicios">Ver catálogo general de servicios →</a></div>
       <div><h3>Información legal</h3><a href="politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a><a href="aviso-privacidad.html">Aviso de Privacidad</a><a href="terminos-condiciones.html">Términos y Condiciones</a></div>
-      <div><h3>Sede y contacto</h3><p>Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío<br>Primer piso · Armenia, Quindío</p><p>Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío</p><a href="tel:+573160657164">316 065 7164</a><a href="https://wa.me/573160657164?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20SERVICIOS%20INTEGRALES." target="_blank" rel="noopener noreferrer">WhatsApp: 316 065 7164</a><a href="https://maps.app.goo.gl/wyiJF9q3mJzUWV769" target="_blank" rel="noopener noreferrer">Cómo llegar (Google Maps) →</a><h3 class="footer-social-heading">Síguenos</h3><div class="footer-socials"><a href="https://www.tiktok.com/@servi.pro" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.instagram.com/servintegrales_pro45/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/19aXVxwxLo" target="_blank" rel="noopener noreferrer">Facebook</a></div></div>
+      <div><h3>Sede y contacto</h3><p>Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío<br>Primer piso · Armenia, Quindío</p><p>Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío</p><a href="tel:+573160657164">316 065 7164</a><a href="https://wa.me/573160657164?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20SERVICIOS%20INTEGRALES." target="_blank" rel="noopener noreferrer">WhatsApp: 316 065 7164</a><a href="https://maps.app.goo.gl/wyiJF9q3mJzUWV769" target="_blank" rel="noopener noreferrer">Cómo llegar (Google Maps) →</a><h3 class="footer-social-heading">Síguenos</h3><div class="footer-socials"><a href="https://www.tiktok.com/@afiliacionsalud?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.instagram.com/serviciosintegralesf?jplx=Z2ExZnRqYmF3a2w4" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1E1oP3e6bo/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></div></div>
     </div><div class="footer-bottom"><span>© 2026 Servicios Integrales · Todos los derechos reservados.</span><div><a href="#contacto">Contacto</a></div></div>
   </footer>
 
@@ -273,16 +300,17 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.4 12.4 0 0 0 5.3 21.9L4 28l6.3-1.6A12.4 12.4 0 1 0 16 3.2Zm0 22.4a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 .9-3.6-.3-.4A10 10 0 1 1 16 25.6Zm5.5-7.5c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.4 0-.5.1-.7l.5-.5.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.6 1.1 3 1.3 3.2c.1.2 2.2 3.4 5.4 4.7.8.4 1.5.6 2 .7.8.2 1.6.2 2.2.1.7-.1 1.8-.8 2.1-1.5.3-.8.3-1.4.2-1.5s-.3-.3-.6-.4Z"/></svg>
     </a>
   </div>
-  <aside class="social-follow" aria-label="Síguenos en redes sociales">
-      <span class="social-follow-label">Síguenos</span><button class="social-follow-toggle" type="button" aria-expanded="true" aria-label="Minimizar redes sociales" title="Minimizar redes sociales">‹</button>
-      <a href="https://www.tiktok.com/@servi.pro" target="_blank" rel="noopener noreferrer" aria-label="Síguenos en TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a6.7 6.7 0 0 1-4.2-1.5v8.1a6.1 6.1 0 1 1-5.3-6v3.5a2.7 2.7 0 1 0 1.9 2.6V2h3.5c.2 2.5 1.7 4.3 4.1 4.7v.4Z"/></svg><span>TikTok</span></a>
-      <a href="https://www.instagram.com/servintegrales_pro45/" target="_blank" rel="noopener noreferrer" aria-label="Síguenos en Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span></a>
-      <a href="https://www.facebook.com/share/19aXVxwxLo" target="_blank" rel="noopener noreferrer" aria-label="Síguenos en Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.1h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg><span>Facebook</span></a>
-      <a href="https://wa.me/573160657164?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20SERVICIOS%20INTEGRALES." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3 20.4l1.3-4.7a8.5 8.5 0 1 1 16.2-4Z"/><path d="M8.3 7.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.5.7c-.2.2-.2.4 0 .7.6 1 1.4 1.7 2.4 2.2.2.1.4.1.6-.1l.8-1c.2-.2.4-.3.6-.2l1.7.8c.3.1.4.3.4.5 0 .6-.3 1.2-.8 1.6-.5.4-1.2.6-1.8.5-1.2-.2-2.5-.8-3.8-1.9-1.5-1.3-2.4-2.9-2.6-4.1-.1-.7.1-1.4.5-2Z"/></svg><span>WhatsApp</span></a>
-    </aside>
+  <aside class="social-follow" aria-label="Redes sociales">
+    <nav class="social-follow-links" aria-label="Síguenos en redes sociales">
+      <a href="https://www.instagram.com/serviciosintegralesf?jplx=Z2ExZnRqYmF3a2w4" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="social-dot" cx="17.5" cy="6.8" r="1"/></svg><span>Instagram</span></a>
+      <a href="https://www.tiktok.com/@afiliacionsalud?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 7.1a6.7 6.7 0 0 1-4.2-1.5v8.1a6.1 6.1 0 1 1-5.3-6v3.5a2.7 2.7 0 1 0 1.9 2.6V2h3.5c.2 2.5 1.7 4.3 4.1 4.7v.4Z"/></svg><span>TikTok</span></a>
+      <a href="https://www.facebook.com/share/1E1oP3e6bo/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.1h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg><span>Facebook</span></a>
+    </nav>
+  </aside>
   <script src="script.js"></script>
 </body>
 </html>
+
 
 
 

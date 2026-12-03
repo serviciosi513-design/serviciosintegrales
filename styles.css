@@ -496,6 +496,135 @@ body.locations-open .assistant-contact{opacity:0;visibility:hidden;pointer-event
   main{padding-top:116px!important}
 }
 
+/* Fichas de entidades: marco y zona de nombre con medidas consistentes. */
+.entity-tile{display:flex;flex-direction:column;height:198px;min-height:198px}
+.entity-tile-logo{box-sizing:border-box;flex:0 0 136px;height:136px;min-height:136px;padding:16px 20px}
+.entity-tile-logo img{width:auto;height:auto;max-width:100%;max-height:88px;object-fit:contain;object-position:center;flex:none}
+.entity-tile-meta{box-sizing:border-box;flex:1 0 62px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 12px 10px}
+.entity-tile-meta strong,.entity-tile-meta span{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){
+  .entity-tile{height:174px;min-height:174px}
+  .entity-tile-logo{flex-basis:116px;height:116px;min-height:116px;padding:13px}
+  .entity-tile-logo img{max-height:76px}
+  .entity-tile-meta{flex-basis:58px;min-height:58px;padding:7px 7px 9px}
+}
+
+/* Llamar destaca suavemente y conserva el acceso al menú de sedes. */
+.site-header .header-contact{position:relative;isolation:isolate;overflow:hidden;animation:call-button-pulse 3.2s ease-in-out infinite;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.site-header .header-contact::before{content:"";position:absolute;inset:0;z-index:0;border-radius:inherit;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.38) 45%,transparent 68%);transform:translateX(-130%);animation:call-button-shine 4.8s ease-in-out infinite;pointer-events:none}
+.site-header .header-contact>*{position:relative;z-index:1}
+.site-header .header-contact:hover,.site-header .header-contact:focus-visible{transform:translateY(-2px) scale(1.035);filter:brightness(1.08);box-shadow:0 10px 26px rgba(25,92,196,.42)}
+@keyframes call-button-pulse{0%,72%,100%{box-shadow:0 6px 17px #195cc433,0 0 0 0 rgba(25,92,196,0)}82%{box-shadow:0 9px 22px #195cc44d,0 0 0 7px rgba(25,92,196,.12)}90%{box-shadow:0 6px 17px #195cc433,0 0 0 0 rgba(25,92,196,0)}}
+@keyframes call-button-shine{0%,48%{transform:translateX(-130%)}70%,100%{transform:translateX(130%)}}
+@media(prefers-reduced-motion:reduce){.site-header .header-contact,.site-header .header-contact::before{animation:none}.site-header .header-contact{transition:none}}
+
+/* Video principal: encuadre completo, centrado y adaptable a cada pantalla. */
+.hero-video{position:absolute;z-index:0;inset:auto;top:50%;right:clamp(24px,4vw,64px);width:min(52%,800px);height:auto;aspect-ratio:16/9;max-height:none;padding:7px;transform:translateY(-50%);object-fit:cover;object-position:center;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(218,233,249,.9));border:1px solid rgba(255,255,255,.88);border-radius:26px;box-shadow:0 20px 48px rgba(20,48,88,.17)}
+.hero-copy{width:min(42%,530px)}
+@media(min-width:1300px){.hero-video{width:min(60%,900px)}}
+@media(max-width:1050px){.hero{height:680px;min-height:600px;padding:90px 28px 30px;align-items:flex-start}.hero-copy{width:min(54%,510px)}.hero-video{inset:auto 4% 18px auto;width:min(68%,640px);height:auto;aspect-ratio:16/9;max-height:none;transform:none;border-radius:24px}}
+@media(max-width:700px){.hero{height:700px;min-height:700px;padding:94px 18px 28px;align-items:flex-start}.hero-copy{width:100%;max-width:530px}.hero-video{inset:auto auto 14px 50%;width:min(92%,500px);height:auto;aspect-ratio:16/9;max-height:none;padding:6px;transform:translateX(-50%);border-radius:20px}}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+
+/* Redes en un control flotante compacto, desplegable al pulsarlo. */
+.social-follow{position:fixed!important;z-index:42;right:18px!important;left:auto!important;top:auto!important;bottom:150px!important;width:auto!important;min-height:0;margin:0;padding:0;display:block;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;transition:none}
+.social-follow-toggle{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 15px 0 10px;border:1px solid rgba(196,154,69,.45);border-radius:999px;background:rgba(255,255,255,.97);color:#18233d;font-size:12px;font-weight:800;box-shadow:0 8px 24px rgba(16,26,42,.16);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.social-follow-toggle:hover,.social-follow-toggle:focus-visible{transform:translateY(-2px);border-color:#c49a45;box-shadow:0 12px 28px rgba(16,26,42,.2);outline:0}
+.social-follow-toggle-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#d2aa58,#a87920);color:#fff;font-size:15px}
+.social-follow-chevron{color:#a87920;font-size:16px;transition:transform .2s ease}
+.social-follow.is-open .social-follow-chevron{transform:rotate(180deg)}
+.social-follow-links{position:absolute;right:0;bottom:calc(100% + 10px);width:184px;padding:8px;display:grid;gap:4px;border:1px solid #e8e2d4;border-radius:16px;background:rgba(255,255,255,.98);box-shadow:0 14px 36px rgba(16,26,42,.2);animation:social-panel-in .18s ease-out}
+.social-follow-links[hidden]{display:none}
+.social-follow .social-follow-links a{width:100%;height:40px;padding:0 10px;display:flex;align-items:center;justify-content:flex-start;gap:10px;border:0;border-radius:10px;color:#8e671e;font-size:12px;font-weight:750;transition:background .18s ease,transform .18s ease}
+.social-follow .social-follow-links a svg{width:20px;height:20px;flex:0 0 20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social-follow .social-follow-links a[title="TikTok"] svg,.social-follow .social-follow-links a[title="Facebook"] svg{fill:currentColor;stroke:none}
+.social-follow .social-follow-links a .social-dot{fill:currentColor;stroke:none}
+.social-follow .social-follow-links a span{display:block;color:inherit;font-size:12px}
+.social-follow .social-follow-links a:hover,.social-follow .social-follow-links a:focus-visible{background:#f7f0df;transform:translateX(-2px);outline:0}
+.social-follow:hover,.social-follow:focus-within{width:auto!important;align-items:initial;padding:0}
+@keyframes social-panel-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:700px){.hero{height:540px;min-height:540px;padding:94px 18px 24px}.hero-video{inset:auto auto 24px 50%;width:min(92%,500px);height:auto;aspect-ratio:16/9;max-height:none;padding:6px;transform:translateX(-50%);border-radius:20px}.benefits{margin:-12px auto 58px}.social-follow{right:12px!important;bottom:150px!important}.social-follow-toggle{min-height:43px;padding:0 13px 0 9px;font-size:11px}.social-follow-links{width:174px}}
+@media(prefers-reduced-motion:reduce){.social-follow-toggle,.social-follow-toggle-icon,.social-follow-chevron,.social-follow .social-follow-links a{transition:none}.social-follow-links{animation:none}}
+
+/* Iconos sociales fijos alineados sobre el avatar del asistente. */
+.social-follow{position:fixed!important;z-index:48;right:72px!important;left:auto!important;top:auto!important;bottom:126px!important;width:auto!important;height:auto!important;max-height:none!important;min-height:0;margin:0;padding:0;display:block;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;transform:none;transition:none}
+.social-follow-links,.social-follow:hover .social-follow-links,.social-follow:focus-within .social-follow-links{position:static;width:auto;margin:0;padding:0;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:0;background:transparent;box-shadow:none;animation:none}
+.social-follow .social-follow-links a,.social-follow:hover .social-follow-links a,.social-follow:focus-within .social-follow-links a{width:38px;height:38px;flex:0 0 38px;padding:0;display:flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:#15c3b8;color:#fff;box-shadow:0 5px 15px rgba(21,195,184,.28);transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.social-follow .social-follow-links a svg{width:19px;height:19px;flex:0 0 19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.social-follow .social-follow-links a[title="TikTok"] svg,.social-follow .social-follow-links a[title="Facebook"] svg,.social-follow .social-follow-links a .social-dot{fill:#fff;stroke:none}
+.social-follow .social-follow-links a span{display:none!important}
+.social-follow .social-follow-links a:hover,.social-follow .social-follow-links a:focus-visible{transform:translateY(-3px);filter:brightness(1.04);box-shadow:0 8px 19px rgba(21,195,184,.4);outline:2px solid #fff;outline-offset:2px}
+.social-follow-toggle{display:none!important}
+@media(max-width:900px){.social-follow{right:50px!important;bottom:98px!important}.social-follow .social-follow-links{gap:7px}.social-follow .social-follow-links a,.social-follow:hover .social-follow-links a,.social-follow:focus-within .social-follow-links a{width:36px;height:36px;flex-basis:36px}}
+@media(max-width:560px){.social-follow{right:34px!important;bottom:80px!important}.social-follow .social-follow-links{gap:6px}.social-follow .social-follow-links a,.social-follow:hover .social-follow-links a,.social-follow:focus-within .social-follow-links a{width:34px;height:34px;flex-basis:34px}.social-follow .social-follow-links a svg{width:17px;height:17px;flex-basis:17px}}
+@media(prefers-reduced-motion:reduce){.social-follow .social-follow-links a{transition:none}}
+
+/* Carrusel continuo de sedes con enlaces directos a sus mapas. */
+.location-showcase{padding:64px 0 70px;overflow:hidden;background:linear-gradient(180deg,#f7faff 0%,#fff 100%)}
+.location-showcase-heading{max-width:800px;margin:0 auto 28px;padding:0 20px;text-align:center}
+.location-showcase-heading h2{margin:9px 0 8px;color:#151d35;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.04em}
+.location-showcase-heading>p{margin:0;color:#697386;font-size:14px;line-height:1.6}
+.location-marquee{width:100%;overflow:hidden;mask-image:linear-gradient(90deg,transparent 0,#000 4%,#000 96%,transparent 100%)}
+.location-marquee-track{display:flex;width:max-content;animation:locations-marquee 42s linear infinite;will-change:transform}
+.location-marquee-group{display:flex;flex:none;gap:18px;padding-right:18px}
+.location-showcase-card{position:relative;display:block;flex:none;width:clamp(260px,27vw,370px);aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:20px;background:#dce5ed;box-shadow:0 14px 34px rgba(19,39,72,.14);isolation:isolate}
+.location-showcase-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.location-showcase-card:nth-child(3n) img{object-position:center 30%}
+.location-showcase-card:hover img,.location-showcase-card:focus-visible img{transform:scale(1.055)}
+.location-showcase-card:focus-visible{outline:3px solid #15c3b8;outline-offset:3px}
+.location-showcase-card::after{content:"";position:absolute;inset:30% 0 0;z-index:0;background:linear-gradient(180deg,transparent 0%,rgba(7,24,48,.12) 20%,rgba(7,24,48,.82) 100%)}
+.location-card-copy{position:absolute;right:18px;bottom:16px;left:18px;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;color:#fff;text-shadow:0 1px 7px rgba(0,0,0,.3)}
+.location-card-copy strong{font-size:22px;font-weight:800;letter-spacing:-.025em}
+.location-card-copy>span{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:750;white-space:nowrap}
+.location-card-copy b{width:25px;height:25px;display:grid;place-items:center;border-radius:50%;background:#15c3b8;color:#063a46;font-size:15px;text-shadow:none}
+.location-showcase:hover .location-marquee-track,.location-showcase:focus-within .location-marquee-track{animation-play-state:paused}
+@keyframes locations-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:700px){.location-showcase{padding:48px 0 52px}.location-showcase-heading{margin-bottom:22px}.location-showcase-heading h2{font-size:27px}.location-showcase-heading>p{font-size:12px}.location-marquee-group{gap:12px;padding-right:12px}.location-showcase-card{width:min(78vw,320px);border-radius:17px}.location-card-copy{right:14px;bottom:13px;left:14px}.location-card-copy strong{font-size:20px}.location-card-copy>span{font-size:10px}.location-marquee-track{animation-duration:34s}}
+@media(prefers-reduced-motion:reduce){.location-marquee-track{animation:none}.location-marquee{overflow-x:auto;mask-image:none}.location-showcase-card img{transition:none}}
+
+/* Explorador de sedes con mapa ilustrado y ficha interactiva. */
+.locations-explorer{position:relative;isolation:isolate;overflow:hidden;padding:82px clamp(20px,5vw,72px) 88px;background:radial-gradient(ellipse at 84% 12%,rgba(21,195,184,.1),transparent 38%),linear-gradient(180deg,#f5f9fd,#fff)}
+.locations-people-backdrop{position:absolute;z-index:-1;top:0;right:0;width:min(58%,900px);height:100%;object-fit:cover;object-position:72% center;opacity:.13;filter:saturate(.78) blur(.4px);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.18) 16%,#000 48%);pointer-events:none}
+.locations-explorer-inner{position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.locations-explorer-heading{max-width:760px;margin:0 auto 34px;text-align:center}
+.locations-explorer-heading h2{margin:9px 0 10px;color:#151d35;font-size:clamp(32px,4vw,46px);line-height:1.1;letter-spacing:-.045em}
+.locations-explorer-heading>p{margin:0;color:#65748a;font-size:15px;line-height:1.65}
+.locations-explorer-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);align-items:stretch;gap:24px}
+.colombia-map-card,.selected-location-card{overflow:hidden;border:1px solid #e4ebf3;border-radius:25px;background:rgba(255,255,255,.9);box-shadow:0 16px 44px rgba(24,47,83,.09)}
+.colombia-map-card{padding:20px 22px 16px;background:radial-gradient(ellipse at 50% 55%,rgba(29,108,242,.08),transparent 58%),rgba(255,255,255,.92)}
+.colombia-map-topline{display:flex;align-items:center;justify-content:space-between;color:#195cc4;font-size:10px;font-weight:850;letter-spacing:.12em}
+.map-live-dot{width:8px;height:8px;display:inline-block;flex:none;border-radius:50%;background:#15c3b8;box-shadow:0 0 0 4px rgba(21,195,184,.12)}
+.colombia-map{position:relative;width:min(100%,450px);height:450px;margin:2px auto 0}
+.colombia-map-shape{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 15px rgba(35,86,130,.12))}
+.city-pin{position:absolute;z-index:2;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 7px;border:1px solid rgba(29,108,242,.2);border-radius:999px;background:rgba(255,255,255,.94);color:#27405f;font-size:11px;font-weight:800;box-shadow:0 6px 16px rgba(21,48,83,.12);cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.city-pin:hover,.city-pin:focus-visible,.city-pin.is-selected{transform:translateY(-2px);border-color:#15c3b8;background:#15c3b8;color:#063a46;box-shadow:0 8px 18px rgba(21,195,184,.24);outline:0}
+.city-pin-dot{width:20px;height:20px;display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:#1d6cf2;color:#fff;font-size:8px;box-shadow:0 0 0 2px #1d6cf2}
+.city-pin.is-selected .city-pin-dot,.city-pin:hover .city-pin-dot,.city-pin:focus-visible .city-pin-dot{background:#fff;color:#15a99f;box-shadow:0 0 0 2px rgba(255,255,255,.65)}
+.city-pin.is-selected .city-pin-dot{animation:map-pin-pulse 1.9s ease-out infinite}
+.pin-itagui{top:31%;left:47%}.pin-bogota{top:44%;left:57%}.pin-manizales{top:44%;left:18%}.pin-pereira{top:55%;left:48%}.pin-armenia-centro{top:66%;left:18%}.pin-armenia-norte{top:70%;left:54%}
+.map-hint{margin:0;text-align:center;color:#8390a2;font-size:11px}.map-hint span{margin-right:5px;color:#15b9ad}
+.selected-location-card{display:flex;flex-direction:column;min-width:0}
+.selected-location-photo{position:relative;height:270px;overflow:hidden;background:#dce7ef}
+.selected-location-photo::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,rgba(10,29,53,.24));pointer-events:none}
+.selected-location-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:opacity .2s ease,transform .5s ease}
+.selected-location-card:hover .selected-location-photo img{transform:scale(1.025)}
+.selected-location-tag{position:absolute;z-index:1;top:15px;left:15px;display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(255,255,255,.92);color:#41536b;font-size:9px;font-weight:850;letter-spacing:.08em;box-shadow:0 5px 16px rgba(12,30,55,.12)}
+.selected-location-tag .map-live-dot{width:6px;height:6px;box-shadow:none}
+.selected-location-info{flex:1;padding:22px 23px 24px}
+.selected-location-info h3{margin:5px 0 8px;color:#151d35;font-size:28px;letter-spacing:-.035em;line-height:1.1}
+.selected-location-info>p{margin:0 0 13px;color:#65748a;font-size:13px;line-height:1.55}
+.selected-location-phone{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;color:#173a70;font-size:14px;font-weight:850}
+.selected-location-phone:hover{color:#195cc4}
+.selected-location-actions{display:flex;gap:10px}
+.selected-location-actions a{min-height:42px;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 12px;border:1px solid #15b9ad;border-radius:11px;background:#15c3b8;color:#063a46;font-size:12px;font-weight:850;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.selected-location-actions .location-map-link{border-color:#1d6cf2;background:#1d6cf2;color:#fff}
+.selected-location-actions a:hover,.selected-location-actions a:focus-visible{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 8px 20px rgba(29,108,242,.18);outline:0}
+@media(max-width:900px){.locations-explorer{padding:66px 22px 72px}.locations-explorer-grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}.colombia-map-card{order:1}.selected-location-card{order:2}.colombia-map{height:400px}}
+@media(max-width:560px){.locations-explorer{padding:52px 15px 58px}.locations-people-backdrop{width:100%;object-position:72% center;opacity:.1;mask-image:linear-gradient(180deg,rgba(0,0,0,.25),transparent 72%)}.locations-explorer-heading{margin-bottom:24px}.locations-explorer-heading h2{font-size:32px}.locations-explorer-heading>p{font-size:13px}.locations-explorer-grid{gap:15px}.colombia-map-card{padding:16px 12px 13px;border-radius:20px}.colombia-map{height:360px}.city-pin{gap:5px;padding:5px 8px 5px 5px;font-size:9px}.city-pin-dot{width:17px;height:17px;font-size:6px}.pin-itagui{left:40%}.pin-bogota{left:55%}.pin-manizales{left:14%}.pin-pereira{left:45%}.pin-armenia-centro{left:12%}.pin-armenia-norte{left:52%}.selected-location-card{border-radius:20px}.selected-location-photo{height:210px}.selected-location-info{padding:18px 17px 19px}.selected-location-info h3{font-size:25px}.selected-location-info>p{font-size:12px}.selected-location-actions{gap:7px}.selected-location-actions a{min-height:40px;padding:0 8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.city-pin,.selected-location-photo img,.selected-location-actions a{transition:none}}
+@keyframes map-pin-pulse{0%,100%{box-shadow:0 0 0 2px rgba(255,255,255,.7)}50%{box-shadow:0 0 0 7px rgba(21,195,184,.2)}}
+@media(prefers-reduced-motion:reduce){.city-pin.is-selected .city-pin-dot{animation:none}}
+
 /* Cifras de atención de la página principal */
 .stats-section{padding:58px clamp(20px,5vw,72px) 68px;background:linear-gradient(180deg,#f7faff 0%,#fff 100%)}
 .stats-inner{max-width:1280px;margin:0 auto}

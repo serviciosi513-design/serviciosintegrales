@@ -6,20 +6,6 @@ const locationMenu = document.querySelector('#location-menu');
 const scrollProgress = document.querySelector('.scroll-progress span');
 let scrollProgressFrame = 0;
 
-const socialFollow = document.querySelector('.social-follow');
-const socialFollowToggle = document.querySelector('.social-follow-toggle');
-if (socialFollow && socialFollowToggle) {
-  socialFollowToggle.addEventListener('click', () => {
-    const willCollapse = !socialFollow.classList.contains('is-collapsed');
-    socialFollow.classList.toggle('is-collapsed', willCollapse);
-    socialFollowToggle.textContent = willCollapse ? '›' : '‹';
-    socialFollowToggle.setAttribute('aria-expanded', String(!willCollapse));
-    const label = willCollapse ? 'Expandir redes sociales' : 'Minimizar redes sociales';
-    socialFollowToggle.setAttribute('aria-label', label);
-    socialFollowToggle.title = label;
-  });
-}
-
 const updateScrollProgress = () => {
   if (!scrollProgress || scrollProgressFrame) return;
   scrollProgressFrame = window.requestAnimationFrame(() => {
@@ -291,4 +277,104 @@ if (parallaxScene) {
     });
   }, { threshold: 0.45 });
   counters.forEach((counter) => observer.observe(counter));
+})();
+
+// Selector de sedes: actualiza la ficha y los accesos directos al elegir un pin.
+(() => {
+  const cityPins = document.querySelectorAll('[data-city-select]');
+  const locationImage = document.querySelector('#selected-location-image');
+  if (!cityPins.length || !locationImage) return;
+
+  const locations = {
+    'armenia-norte': {
+      name: 'Armenia · Norte',
+      address: 'Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío',
+      phone: '+573160657164',
+      displayPhone: '316 065 7164',
+      whatsapp: 'https://wa.me/573160657164',
+      map: 'https://maps.app.goo.gl/wyiJF9q3mJzUWV769',
+      image: 'asset__locations__sede-armenia.jpg',
+      imageAlt: 'Fachada de la sede Armenia Norte'
+    },
+    itagui: {
+      name: 'Itagüí',
+      address: 'Cra. 52D #76-67, Local 1173, Centro Comercial Platino Plaza, Itagüí',
+      phone: '+573044382174',
+      displayPhone: '304 438 2174',
+      whatsapp: 'https://wa.me/573044382174',
+      map: 'https://www.google.com/maps/search/?api=1&query=Cra+52D+%2376-67+Local+1173+Centro+Comercial+Platino+Plaza+Centro+de+la+Moda+Itag%C3%BC%C3%AD+Antioquia',
+      image: 'asset__locations__sede-itagui.jpg',
+      imageAlt: 'Fachada de la sede de Itagüí'
+    },
+    bogota: {
+      name: 'Bogotá',
+      address: 'Transversal 80A #65J-15 Sur, Local 207, segundo piso, Bogotá',
+      phone: '+573042838902',
+      displayPhone: '304 283 8902',
+      whatsapp: 'https://wa.me/573042838902',
+      map: 'https://www.google.com/maps/search/?api=1&query=Transversal+80A+%2365J-15+Sur+Local+207+segundo+piso+Bogot%C3%A1+Colombia',
+      image: 'asset__original-pages__afiliaciones_sede.webp',
+      imageAlt: 'Asesora en un punto de atención en Bogotá'
+    },
+    pereira: {
+      name: 'Pereira',
+      address: 'Calle 19 #5-73, Local 207B, Centro Empresarial Plazoleta, Pereira, Risaralda',
+      phone: '+573219506736',
+      displayPhone: '321 950 6736',
+      whatsapp: 'https://wa.me/573219506736',
+      map: 'https://www.google.com/maps/search/?api=1&query=Calle+19+%235-73+Local+207B+Centro+Empresarial+Plazoleta+Pereira+Risaralda+Colombia',
+      image: 'asset__locations__sede-pereira.png',
+      imageAlt: 'Fachada de la sede de Pereira'
+    },
+    manizales: {
+      name: 'Manizales',
+      address: 'Carrera 22 #29-29, Centro Comercial Parque Caldas, Local PB7, Manizales',
+      phone: '+573246702676',
+      displayPhone: '324 670 2676',
+      whatsapp: 'https://wa.me/573246702676',
+      map: 'https://www.google.com/maps/search/?api=1&query=Carrera+22+%2329-29+Centro+Comercial+Parque+Caldas+Local+PB7+Manizales+Colombia',
+      image: 'asset__locations__sede-manizales.jpg',
+      imageAlt: 'Fachada de la sede de Manizales'
+    },
+    'armenia-centro': {
+      name: 'Armenia · Centro',
+      address: 'Calle 18 #13-25, Local 18, Armenia, Quindío',
+      phone: '+573215944976',
+      displayPhone: '321 594 4976',
+      whatsapp: 'https://wa.me/573215944976',
+      map: 'https://www.google.com/maps/search/?api=1&query=Calle+18+%2313-25+Local+18+Armenia+Quind%C3%ADo+Colombia',
+      image: 'asset__original-pages__afiliaciones_sede.webp',
+      imageAlt: 'Asesora en un punto de atención en Armenia Centro'
+    }
+  };
+
+  const selectedName = document.querySelector('#selected-location-name');
+  const selectedAddress = document.querySelector('#selected-location-address');
+  const selectedPhone = document.querySelector('#selected-location-phone');
+  const selectedWhatsapp = document.querySelector('#selected-location-whatsapp');
+  const selectedMap = document.querySelector('#selected-location-map');
+
+  cityPins.forEach((pin) => {
+    pin.addEventListener('click', () => {
+      const location = locations[pin.dataset.citySelect];
+      if (!location) return;
+      cityPins.forEach((otherPin) => {
+        const selected = otherPin === pin;
+        otherPin.classList.toggle('is-selected', selected);
+        otherPin.setAttribute('aria-pressed', String(selected));
+      });
+      locationImage.style.opacity = '0.35';
+      window.setTimeout(() => {
+        locationImage.onload = () => { locationImage.style.opacity = '1'; };
+        locationImage.src = location.image;
+        locationImage.alt = location.imageAlt;
+      }, 120);
+      selectedName.textContent = location.name;
+      selectedAddress.textContent = location.address;
+      selectedPhone.href = `tel:${location.phone}`;
+      selectedPhone.querySelector('span').textContent = location.displayPhone;
+      selectedWhatsapp.href = location.whatsapp;
+      selectedMap.href = location.map;
+    });
+  });
 })();
