@@ -1,5 +1,0 @@
-SITIO LOCAL - SERVICIOS INTEGRALES
-
-Abre index.html con doble clic. Todos los estilos, scripts e imágenes están en esta misma carpeta; no necesitas un servidor ni crear carpetas.
-
-Los enlaces a llamadas, WhatsApp, Google Maps y redes requieren conexión a Internet. Los demás archivos HTML también están junto a index.html.
