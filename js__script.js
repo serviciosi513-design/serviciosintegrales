@@ -7,6 +7,60 @@ const heroVideo = document.querySelector('.hero-video');
 const scrollProgress = document.querySelector('.scroll-progress span');
 let scrollProgressFrame = 0;
 
+// Reúne todas las entidades en una sola pista continua y accesible.
+const entityGallery = document.querySelector('.entity-gallery');
+if (entityGallery) {
+  const groups = [...entityGallery.querySelectorAll('.entity-group')];
+  if (groups.length > 1) {
+    const allCards = groups.flatMap((group) => [...group.querySelectorAll(':scope > .entity-grid > .entity-tile')]);
+    const combinedGroup = document.createElement('div');
+    const combinedGrid = document.createElement('div');
+    combinedGroup.className = 'entity-group entity-all-group';
+    combinedGrid.className = 'entity-grid';
+    allCards.forEach((card) => combinedGrid.append(card));
+    combinedGroup.append(combinedGrid);
+    groups.forEach((group) => group.remove());
+    const disclaimer = entityGallery.querySelector('.entity-disclaimer');
+    entityGallery.insertBefore(combinedGroup, disclaimer);
+  }
+}
+
+// Convierte el carrusel unificado en una pista infinita.
+document.querySelectorAll('.entity-grid').forEach((grid) => {
+  const cards = [...grid.querySelectorAll(':scope > .entity-tile')];
+  if (cards.length < 2) return;
+
+  grid.classList.add('is-entity-carousel');
+  const track = document.createElement('div');
+  const firstSet = document.createElement('div');
+  const secondSet = document.createElement('div');
+  track.className = 'entity-marquee-track';
+  firstSet.className = 'entity-marquee-set';
+  secondSet.className = 'entity-marquee-set';
+  cards.forEach((card) => firstSet.append(card));
+  track.append(firstSet, secondSet);
+  grid.append(track);
+
+  const cloneCard = (card) => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.inert = true;
+    clone.querySelectorAll('a, button').forEach((item) => item.setAttribute('tabindex', '-1'));
+    clone.querySelectorAll('img').forEach((image) => { image.alt = ''; });
+    return clone;
+  };
+
+  let cloneIndex = 0;
+  const minimumSetWidth = () => grid.clientWidth + (cards[0].getBoundingClientRect().width || 240);
+  while (firstSet.scrollWidth < minimumSetWidth() && cloneIndex < 16) {
+    firstSet.append(cloneCard(cards[cloneIndex % cards.length]));
+    cloneIndex += 1;
+  }
+  [...firstSet.children].forEach((card) => secondSet.append(cloneCard(card)));
+  const duration = Math.max(25, Math.round(firstSet.scrollWidth / 38));
+  track.style.setProperty('--entity-marquee-duration', `${duration}s`);
+});
+
 if (heroVideo) {
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
@@ -302,7 +356,7 @@ if (parallaxScene) {
       displayPhone: '316 065 7164',
       whatsapp: 'https://wa.me/573160657164',
       map: 'https://maps.app.goo.gl/wyiJF9q3mJzUWV769',
-      image: 'assets__locations__sede-armenia.jpg',
+      image: 'assets/locations/sede-armenia.jpg',
       imageAlt: 'Fachada de la sede Armenia Norte'
     },
     itagui: {
@@ -312,7 +366,7 @@ if (parallaxScene) {
       displayPhone: '304 438 2174',
       whatsapp: 'https://wa.me/573044382174',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Cra.%2052D%20%23%2076-67%2C%20Local%201173%2C%20Centro%20Comercial%20Platino%20Plaza%2C%20Itag%C3%BC%C3%AD%2C%20Antioquia%2C%20Colombia',
-      image: 'assets__locations__sede-itagui.jpg',
+      image: 'assets/locations/sede-itagui.jpg',
       imageAlt: 'Fachada de la sede de Itagüí'
     },
     bogota: {
@@ -322,7 +376,7 @@ if (parallaxScene) {
       displayPhone: '304 283 8902',
       whatsapp: 'https://wa.me/573042838902',
       map: 'https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7',
-      image: 'assets__original-pages__afiliaciones_sede.webp',
+      image: 'assets/original-pages/afiliaciones_sede.webp',
       imageAlt: 'Asesora en un punto de atención en Bogotá'
     },
     pereira: {
@@ -332,7 +386,7 @@ if (parallaxScene) {
       displayPhone: '321 950 6736',
       whatsapp: 'https://wa.me/573219506736',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
-      image: 'assets__locations__sede-pereira.png',
+      image: 'assets/locations/sede-pereira.png',
       imageAlt: 'Fachada de la sede de Pereira'
     },
     manizales: {
@@ -342,7 +396,7 @@ if (parallaxScene) {
       displayPhone: '324 670 2676',
       whatsapp: 'https://wa.me/573246702676',
       map: 'https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6',
-      image: 'assets__locations__sede-manizales.jpg',
+      image: 'assets/locations/sede-manizales.jpg',
       imageAlt: 'Fachada de la sede de Manizales'
     },
     'armenia-centro': {
@@ -352,7 +406,7 @@ if (parallaxScene) {
       displayPhone: '321 594 4976',
       whatsapp: 'https://wa.me/573215944976',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Calle%2018%20%23%2013-25%2C%20Local%2018%2C%20Armenia%2C%20Quind%C3%ADo%2C%20Colombia',
-      image: 'assets__original-pages__afiliaciones_sede.webp',
+      image: 'assets/original-pages/afiliaciones_sede.webp',
       imageAlt: 'Asesora en un punto de atención en Armenia Centro'
     }
   };
