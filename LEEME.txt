@@ -1,5 +1,15 @@
-SERVICIOS INTEGRALES — PAQUETE PLANO
+# SERVICIOS INTEGRALES
 
-Para ver el sitio localmente, extrae todos los archivos de este ZIP en una misma carpeta y ejecuta iniciar-pagina.bat. Requiere Node.js.
+Sitio estático listo para publicar en GitHub Pages.
 
-La página principal es index.html. Los enlaces a sitios externos requieren conexión a Internet.
+## Estructura
+
+- `index.html`: página principal (se conserva en la raíz para GitHub Pages).
+- `html/`: páginas de servicios e información legal.
+- `css/`: hojas de estilo.
+- `js/`: interacciones del sitio.
+- `assets/`: imágenes, logos, fuentes y recursos visuales.
+
+## Publicar
+
+Sube el contenido de esta carpeta al repositorio. En GitHub, abre **Settings → Pages**, selecciona la rama y la carpeta raíz (`/(root)`) como origen y guarda. GitHub Pages publicará `index.html` como portada.
