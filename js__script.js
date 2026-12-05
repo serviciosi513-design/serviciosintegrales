@@ -7,6 +7,41 @@ const heroVideo = document.querySelector('.hero-video');
 const scrollProgress = document.querySelector('.scroll-progress span');
 let scrollProgressFrame = 0;
 
+// Selecciona el GIF del asistente según el tema real de la página.
+const assistantThemeImages = document.querySelectorAll('.chatbot-mascot-image[data-theme-light][data-theme-dark]');
+const systemDarkMode = window.matchMedia('(prefers-color-scheme: dark)');
+const assistantThemeIsDark = () => {
+  const root = document.documentElement;
+  const body = document.body;
+  const explicitTheme = (root.dataset.theme || body.dataset.theme || '').toLowerCase();
+  if (explicitTheme === 'dark' || ['dark', 'theme-dark', 'dark-mode'].some((name) => root.classList.contains(name) || body.classList.contains(name))) return true;
+  if (explicitTheme === 'light' || ['light', 'theme-light', 'light-mode'].some((name) => root.classList.contains(name) || body.classList.contains(name))) return false;
+
+  const colorIsDark = (color) => {
+    const channels = color.match(/[\d.]+/g)?.map(Number);
+    if (!channels || channels.length < 3 || (channels.length > 3 && channels[3] < 0.05)) return null;
+    return (0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2]) / 255 < 0.48;
+  };
+  return colorIsDark(getComputedStyle(body).backgroundColor)
+    ?? colorIsDark(getComputedStyle(root).backgroundColor)
+    ?? systemDarkMode.matches;
+};
+const updateAssistantTheme = () => {
+  const dark = assistantThemeIsDark();
+  assistantThemeImages.forEach((image) => {
+    const source = dark ? image.dataset.themeDark : image.dataset.themeLight;
+    if (image.getAttribute('src') !== source) image.setAttribute('src', source);
+    image.closest('.assistant-avatar')?.classList.toggle('is-theme-dark', dark);
+  });
+};
+updateAssistantTheme();
+const assistantThemeObserver = new MutationObserver(updateAssistantTheme);
+[document.documentElement, document.body].forEach((element) => assistantThemeObserver.observe(element, {
+  attributes: true,
+  attributeFilter: ['class', 'style', 'data-theme'],
+}));
+systemDarkMode.addEventListener?.('change', updateAssistantTheme);
+
 // Reúne todas las entidades en una sola pista continua y accesible.
 const entityGallery = document.querySelector('.entity-gallery');
 if (entityGallery) {
@@ -37,16 +72,21 @@ document.querySelectorAll('.entity-grid').forEach((grid) => {
   track.className = 'entity-marquee-track';
   firstSet.className = 'entity-marquee-set';
   secondSet.className = 'entity-marquee-set';
-  cards.forEach((card) => firstSet.append(card));
+  cards.forEach((card) => {
+    card.draggable = false;
+    card.querySelectorAll('img').forEach((image) => { image.draggable = false; });
+    firstSet.append(card);
+  });
   track.append(firstSet, secondSet);
   grid.append(track);
 
   const cloneCard = (card) => {
     const clone = card.cloneNode(true);
+    clone.draggable = false;
     clone.setAttribute('aria-hidden', 'true');
     clone.inert = true;
     clone.querySelectorAll('a, button').forEach((item) => item.setAttribute('tabindex', '-1'));
-    clone.querySelectorAll('img').forEach((image) => { image.alt = ''; });
+    clone.querySelectorAll('img').forEach((image) => { image.alt = ''; image.draggable = false; });
     return clone;
   };
 
@@ -101,6 +141,71 @@ document.querySelectorAll('.entity-grid').forEach((grid) => {
     if (reducedMotion.matches && focusFrame) { window.cancelAnimationFrame(focusFrame); focusFrame = 0; }
     else startCardFocus();
   });
+});
+
+// Pausa las pistas infinitas mientras se arrastran para que el gesto controle el desplazamiento.
+document.querySelectorAll('.entity-grid.is-entity-carousel').forEach((container) => {
+  const track = container.querySelector('.entity-marquee-track');
+  if (!track) return;
+  let startX = 0;
+  let startTime = 0;
+  let startScroll = 0;
+  let animation = null;
+  let dragging = false;
+  let moved = false;
+
+  container.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    // El gesto se inicia directamente sobre la tarjeta blanca del logo.
+    const dragCard = event.target.closest('.entity-tile');
+    if (!dragCard || !event.target.closest('.entity-tile-logo')) return;
+    animation = track.getAnimations().find((item) => item.playState !== 'finished') || null;
+    if (!animation && container.scrollWidth <= container.clientWidth) return;
+    startX = event.clientX;
+    startTime = Number(animation?.currentTime) || 0;
+    startScroll = container.scrollLeft;
+    moved = false;
+    dragging = true;
+    animation?.pause();
+    container.classList.add('is-dragging');
+    // Capturamos la tarjeta para conservar su clic normal si no hubo arrastre.
+    dragCard.setPointerCapture(event.pointerId);
+  });
+
+  container.addEventListener('pointermove', (event) => {
+    if (!dragging) return;
+    const delta = event.clientX - startX;
+    if (Math.abs(delta) > 5) moved = true;
+    if (!moved) return;
+    event.preventDefault();
+    if (animation) {
+      const travel = Math.max(1, track.scrollWidth / 2);
+      const duration = animation.effect?.getTiming().duration;
+      const durationMs = typeof duration === 'number' ? duration : 32000;
+      // Este carrusel avanza de -50% a 0: al arrastrar a la derecha,
+      // adelantamos la animación para que las tarjetas sigan el puntero.
+      const nextTime = startTime + (delta / travel) * durationMs;
+      animation.currentTime = ((nextTime % durationMs) + durationMs) % durationMs;
+    } else container.scrollLeft = startScroll - delta;
+  });
+
+  const finishDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    container.classList.remove('is-dragging');
+    animation?.play();
+    animation = null;
+  };
+
+  container.addEventListener('pointerup', finishDrag);
+  container.addEventListener('pointercancel', finishDrag);
+  container.addEventListener('lostpointercapture', finishDrag);
+  container.addEventListener('click', (event) => {
+    if (!moved) return;
+    event.preventDefault();
+    event.stopPropagation();
+    moved = false;
+  }, true);
 });
 
 if (heroVideo) {
@@ -185,6 +290,10 @@ if (contactMenuToggle && locationMenu) {
 const locationTrack = document.querySelector('.location-marquee-track');
 const locationMarquee = document.querySelector('.location-marquee');
 if (locationTrack && locationMarquee) {
+  locationMarquee.querySelectorAll('.location-showcase-card').forEach((card) => {
+    card.draggable = false;
+    card.querySelector('img')?.setAttribute('draggable', 'false');
+  });
   let pointerStartX = 0;
   let animationStartTime = 0;
   let dragScrollStart = 0;
@@ -194,6 +303,8 @@ if (locationTrack && locationMarquee) {
 
   locationMarquee.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
+    const dragCard = event.target.closest('.location-showcase-card');
+    if (!dragCard) return;
     activeAnimation = locationTrack.getAnimations().find((animation) => animation.playState !== 'finished');
     if (!activeAnimation && locationMarquee.scrollWidth <= locationMarquee.clientWidth) return;
     pointerStartX = event.clientX;
@@ -203,7 +314,8 @@ if (locationTrack && locationMarquee) {
     isDragging = true;
     activeAnimation?.pause();
     locationMarquee.classList.add('is-dragging');
-    locationMarquee.setPointerCapture(event.pointerId);
+    // Mantiene la tarjeta como destino del clic al soltar sin moverla.
+    dragCard.setPointerCapture(event.pointerId);
   });
 
   locationMarquee.addEventListener('pointermove', (event) => {
@@ -220,6 +332,7 @@ if (locationTrack && locationMarquee) {
     } else {
       locationMarquee.scrollLeft = dragScrollStart - delta;
     }
+    event.preventDefault();
   });
 
   const finishLocationDrag = () => {
@@ -449,7 +562,7 @@ if (parallaxScene) {
       displayPhone: '316 065 7164',
       whatsapp: 'https://wa.me/573160657164',
       map: 'https://maps.app.goo.gl/wyiJF9q3mJzUWV769',
-      image: 'assets__locations__sede-armenia-norte.jpg',
+      image: 'assets__locations/sede-armenia-norte.jpg',
       imageAlt: 'Fachada de la sede Armenia Norte'
     },
     itagui: {
@@ -459,7 +572,7 @@ if (parallaxScene) {
       displayPhone: '304 438 2174',
       whatsapp: 'https://wa.me/573044382174',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Cra.%2052D%20%23%2076-67%2C%20Local%201173%2C%20Centro%20Comercial%20Platino%20Plaza%2C%20Itag%C3%BC%C3%AD%2C%20Antioquia%2C%20Colombia',
-      image: 'assets__locations__sede-itagui.jpg',
+      image: 'assets__locations/sede-itagui.jpg',
       imageAlt: 'Fachada de la sede de Itagüí'
     },
     bogota: {
@@ -469,7 +582,7 @@ if (parallaxScene) {
       displayPhone: '304 283 8902',
       whatsapp: 'https://wa.me/573042838902',
       map: 'https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7',
-      image: 'assets__locations__sede-bogota.jpg',
+      image: 'assets__locations/sede-bogota.jpg',
       imageAlt: 'Fachada de la sede de Bogotá'
     },
     pereira: {
@@ -479,7 +592,7 @@ if (parallaxScene) {
       displayPhone: '321 950 6736',
       whatsapp: 'https://wa.me/573219506736',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
-      image: 'assets__locations__sede-pereira.png',
+      image: 'assets__locations/sede-pereira.png',
       imageAlt: 'Fachada de la sede de Pereira'
     },
     manizales: {
@@ -489,7 +602,7 @@ if (parallaxScene) {
       displayPhone: '324 670 2676',
       whatsapp: 'https://wa.me/573246702676',
       map: 'https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6',
-      image: 'assets__locations__sede-manizales.jpg',
+      image: 'assets__locations/sede-manizales.jpg',
       imageAlt: 'Fachada de la sede de Manizales'
     },
     'armenia-centro': {
@@ -499,7 +612,7 @@ if (parallaxScene) {
       displayPhone: '321 594 4976',
       whatsapp: 'https://wa.me/573215944976',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Calle%2018%20%23%2013-25%2C%20Local%2018%2C%20Armenia%2C%20Quind%C3%ADo%2C%20Colombia',
-      image: 'assets__locations__sede-armenia-centro.jpg',
+      image: 'assets__locations/sede-armenia-centro.jpg',
       imageAlt: 'Fachada de la sede Armenia Centro'
     }
   };
