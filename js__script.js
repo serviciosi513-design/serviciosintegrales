@@ -104,20 +104,40 @@ document.querySelectorAll('.entity-grid').forEach((grid) => {
 });
 
 if (heroVideo) {
+  // Mobile browsers only allow reliable autoplay when the video is muted and inline.
+  heroVideo.autoplay = true;
+  heroVideo.loop = true;
   heroVideo.muted = true;
   heroVideo.defaultMuted = true;
+  heroVideo.volume = 0;
   heroVideo.playsInline = true;
+  heroVideo.setAttribute('autoplay', '');
+  heroVideo.setAttribute('muted', '');
+  heroVideo.setAttribute('playsinline', '');
+  heroVideo.setAttribute('webkit-playsinline', '');
+  heroVideo.setAttribute('x5-playsinline', '');
+  heroVideo.controls = false;
+  heroVideo.removeAttribute('controls');
 
   const startHeroVideo = () => {
     if (document.visibilityState === 'hidden' || !heroVideo.paused) return;
     const playback = heroVideo.play();
-    if (playback && typeof playback.catch === 'function') playback.catch(() => {});
+    if (playback && typeof playback.catch === 'function') {
+      playback.catch(() => {
+        // Some phones delay autoplay until media is ready or the first screen interaction.
+        heroVideo.dataset.autoplayBlocked = 'true';
+      });
+    }
   };
 
-  heroVideo.addEventListener('loadeddata', startHeroVideo, { once: true });
-  heroVideo.addEventListener('canplay', startHeroVideo, { once: true });
+  ['loadedmetadata', 'loadeddata', 'canplay', 'canplaythrough'].forEach((eventName) => {
+    heroVideo.addEventListener(eventName, startHeroVideo);
+  });
   window.addEventListener('pageshow', startHeroVideo);
+  window.addEventListener('online', startHeroVideo);
   document.addEventListener('visibilitychange', startHeroVideo);
+  document.addEventListener('pointerdown', startHeroVideo, { once: true, passive: true });
+  document.addEventListener('touchstart', startHeroVideo, { once: true, passive: true });
   startHeroVideo();
 }
 
@@ -167,6 +187,7 @@ const locationMarquee = document.querySelector('.location-marquee');
 if (locationTrack && locationMarquee) {
   let pointerStartX = 0;
   let animationStartTime = 0;
+  let dragScrollStart = 0;
   let activeAnimation = null;
   let isDragging = false;
   let moved = false;
@@ -174,26 +195,31 @@ if (locationTrack && locationMarquee) {
   locationMarquee.addEventListener('pointerdown', (event) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     activeAnimation = locationTrack.getAnimations().find((animation) => animation.playState !== 'finished');
-    if (!activeAnimation) return;
+    if (!activeAnimation && locationMarquee.scrollWidth <= locationMarquee.clientWidth) return;
     pointerStartX = event.clientX;
     animationStartTime = Number(activeAnimation.currentTime) || 0;
+    dragScrollStart = locationMarquee.scrollLeft;
     moved = false;
     isDragging = true;
-    activeAnimation.pause();
+    activeAnimation?.pause();
     locationMarquee.classList.add('is-dragging');
     locationMarquee.setPointerCapture(event.pointerId);
   });
 
   locationMarquee.addEventListener('pointermove', (event) => {
-    if (!isDragging || !activeAnimation) return;
+    if (!isDragging) return;
     const delta = event.clientX - pointerStartX;
     if (Math.abs(delta) > 5) moved = true;
     if (!moved) return;
-    const travel = Math.max(1, locationTrack.scrollWidth / 2);
-    const timing = activeAnimation.effect?.getTiming();
-    const duration = typeof timing?.duration === 'number' ? timing.duration : 42000;
-    const nextTime = animationStartTime - (delta / travel) * duration;
-    activeAnimation.currentTime = ((nextTime % duration) + duration) % duration;
+    if (activeAnimation) {
+      const travel = Math.max(1, locationTrack.scrollWidth / 2);
+      const timing = activeAnimation.effect?.getTiming();
+      const duration = typeof timing?.duration === 'number' ? timing.duration : 42000;
+      const nextTime = animationStartTime - (delta / travel) * duration;
+      activeAnimation.currentTime = ((nextTime % duration) + duration) % duration;
+    } else {
+      locationMarquee.scrollLeft = dragScrollStart - delta;
+    }
   });
 
   const finishLocationDrag = () => {
@@ -213,6 +239,31 @@ if (locationTrack && locationMarquee) {
     event.stopPropagation();
     moved = false;
   }, true);
+}
+
+// Abre la foto ampliada al tocar la imagen; el rótulo conserva el enlace a Maps.
+const locationPhotoDialog = document.querySelector('#location-lightbox');
+const locationPhoto = document.querySelector('#location-lightbox-image');
+const locationPhotoCaption = document.querySelector('#location-lightbox-caption');
+const closeLocationPhoto = document.querySelector('.location-lightbox-close');
+if (locationMarquee && locationPhotoDialog && locationPhoto && locationPhotoCaption) {
+  locationMarquee.addEventListener('click', (event) => {
+    const card = event.target.closest('.location-showcase-card');
+    if (!card || event.target.closest('.location-card-copy')) return;
+    event.preventDefault();
+    const image = card.querySelector('img');
+    const name = card.querySelector('.location-card-copy strong')?.textContent?.trim() || image?.alt || 'Sede';
+    if (!image) return;
+    locationPhoto.src = image.currentSrc || image.src;
+    locationPhoto.alt = name;
+    locationPhotoCaption.textContent = name;
+    locationPhotoDialog.showModal();
+  });
+
+  closeLocationPhoto?.addEventListener('click', () => locationPhotoDialog.close());
+  locationPhotoDialog.addEventListener('click', (event) => {
+    if (event.target === locationPhotoDialog) locationPhotoDialog.close();
+  });
 }
 
 navItems.forEach((item) => {
@@ -398,7 +449,7 @@ if (parallaxScene) {
       displayPhone: '316 065 7164',
       whatsapp: 'https://wa.me/573160657164',
       map: 'https://maps.app.goo.gl/wyiJF9q3mJzUWV769',
-      image: 'assets__locations__sede-armenia.jpg',
+      image: 'assets/locations/sede-armenia-norte.jpg',
       imageAlt: 'Fachada de la sede Armenia Norte'
     },
     itagui: {
@@ -408,7 +459,7 @@ if (parallaxScene) {
       displayPhone: '304 438 2174',
       whatsapp: 'https://wa.me/573044382174',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Cra.%2052D%20%23%2076-67%2C%20Local%201173%2C%20Centro%20Comercial%20Platino%20Plaza%2C%20Itag%C3%BC%C3%AD%2C%20Antioquia%2C%20Colombia',
-      image: 'assets__locations__sede-itagui.jpg',
+      image: 'assets/locations/sede-itagui.jpg',
       imageAlt: 'Fachada de la sede de Itagüí'
     },
     bogota: {
@@ -418,7 +469,7 @@ if (parallaxScene) {
       displayPhone: '304 283 8902',
       whatsapp: 'https://wa.me/573042838902',
       map: 'https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7',
-      image: 'assets__locations__sede-bogota.jpg',
+      image: 'assets/locations/sede-bogota.jpg',
       imageAlt: 'Fachada de la sede de Bogotá'
     },
     pereira: {
@@ -428,7 +479,7 @@ if (parallaxScene) {
       displayPhone: '321 950 6736',
       whatsapp: 'https://wa.me/573219506736',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
-      image: 'assets__locations__sede-pereira.png',
+      image: 'assets/locations/sede-pereira.png',
       imageAlt: 'Fachada de la sede de Pereira'
     },
     manizales: {
@@ -438,7 +489,7 @@ if (parallaxScene) {
       displayPhone: '324 670 2676',
       whatsapp: 'https://wa.me/573246702676',
       map: 'https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6',
-      image: 'assets__locations__sede-manizales.jpg',
+      image: 'assets/locations/sede-manizales.jpg',
       imageAlt: 'Fachada de la sede de Manizales'
     },
     'armenia-centro': {
@@ -448,8 +499,8 @@ if (parallaxScene) {
       displayPhone: '321 594 4976',
       whatsapp: 'https://wa.me/573215944976',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Calle%2018%20%23%2013-25%2C%20Local%2018%2C%20Armenia%2C%20Quind%C3%ADo%2C%20Colombia',
-      image: 'assets__locations__sede-armenia.jpg',
-      imageAlt: 'Fachada de una sede de Armenia'
+      image: 'assets/locations/sede-armenia-centro.jpg',
+      imageAlt: 'Fachada de la sede Armenia Centro'
     }
   };
 
