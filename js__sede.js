@@ -149,7 +149,9 @@
       }
       store.set(MODE, 'gps');
       apply(nearest, 'Sede más cercana');
-    }, () => {
+    }, (error) => {
+      if (error.code === 1) revoke(); // permiso denegado
+      if (gate) return;
       if (byUser) status.textContent = '📍 Activa el permiso de ubicación o elige tu sede';
       fail();
     }, { timeout: 10000, maximumAge: 300000 });
@@ -267,6 +269,28 @@
     document.documentElement.style.overflow = 'hidden';
     element.showModal();
   };
+
+  // Si entró con ubicación y luego quita el permiso, vuelve la pantalla de entrada.
+  const revoke = () => {
+    if (LEGAL || gate || store.get(MODE) !== 'gps') return;
+    current = null;
+    store.set(KEY, '');
+    status.textContent = '📍 Elige tu sede para contactarnos';
+    if (dialog.open) dialog.close();
+    showGate();
+  };
+  let permission = null;
+  const checkPermission = () => {
+    if (permission && permission.state !== 'granted') revoke();
+  };
+  navigator.permissions?.query({ name: 'geolocation' }).then((result) => {
+    permission = result;
+    result.addEventListener('change', checkPermission);
+    // Algunos navegadores no avisan del cambio: se revisa al volver a la página.
+    window.addEventListener('focus', checkPermission);
+    document.addEventListener('visibilitychange', checkPermission);
+    checkPermission();
+  }).catch(() => { /* navegador sin API de permisos */ });
 
   const saved = [...SEDES, PAIS].find((s) => s.id === store.get(KEY));
   if (store.get(CONSENT) && saved) {
