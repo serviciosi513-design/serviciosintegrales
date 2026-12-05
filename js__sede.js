@@ -13,22 +13,16 @@
   ];
   // Opción general: usa el teléfono principal de Armenia.
   const PAIS = { id: 'pais', name: 'Todo el país', phone: '3160657164' };
-  const KEY = 'si-sede';
-  const MODE = 'si-sede-modo'; // 'gps' o 'manual'
-  const CONSENT = 'si-consentimiento-v1';
   // Las páginas legales se pueden leer sin pasar por la pantalla de entrada.
   const LEGAL = /aviso-privacidad|politica-tratamiento|terminos-condiciones/.test(location.pathname);
   const MAX_KM = 60;
   // Estos enlaces no cambian: osito y listados donde cada sede ya tiene su número.
-  const FIXED = '.assistant-contact, .location-card, #location-menu, #selected-location-whatsapp, #selected-location-phone, #sede-dialog';
+  const FIXED = '.assistant-contact, .location-card, #location-menu, #selected-location-whatsapp, #selected-location-phone, #sede-gate';
+  // Nada se guarda: cada carga de página pide consentimiento y sede.
   let current = null;
-  let pending = null; // acción en espera de que el usuario elija sede
-  let manual = false;
+  let byLocation = false; // la sede actual salió de la ubicación del dispositivo
+  let gate = null;
 
-  const store = {
-    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-    set(key, value) { try { localStorage.setItem(key, value); } catch { /* sin almacenamiento */ } }
-  };
   const pretty = (p) => `${p.slice(0, 3)} ${p.slice(3, 6)} ${p.slice(6)}`;
   const distance = (a, b) => {
     const rad = Math.PI / 180;
@@ -43,12 +37,8 @@
   const style = document.createElement('style');
   style.textContent = `
     .sede-bar{position:absolute;top:100%;left:0;right:0;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;justify-content:center;padding:6px 10px;background:#eaf2fb;color:#151d35;font:600 12px Inter,Arial,sans-serif}
-    .sede-bar button,#sede-dialog button{font:inherit;cursor:pointer;border:1.5px solid #195cc4;border-radius:20px;background:#fff;color:#195cc4;padding:3px 10px}
-    #sede-dialog{border:0;border-radius:18px;padding:24px;width:min(360px,calc(100vw - 32px));font:600 14px Inter,Arial,sans-serif;color:#151d35}
-    #sede-dialog::backdrop{background:#11192bb3}
-    #sede-dialog h2{font-size:20px;margin:0 0 14px;letter-spacing:0}
-    #sede-dialog button{display:block;width:100%;margin-top:8px;padding:10px}
-    #sede-gate{box-sizing:border-box;border:0;border-radius:22px;padding:26px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;font:500 14px/1.5 Inter,Arial,sans-serif;color:#151d35;background:#fff}
+    .sede-bar button{font:inherit;cursor:pointer;border:1.5px solid #195cc4;border-radius:20px;background:#fff;color:#195cc4;padding:3px 10px}
+    #sede-gate{box-sizing:border-box;position:fixed;inset:0;margin:auto;height:fit-content;border:0;border-radius:22px;padding:26px;width:min(480px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);overflow:auto;font:500 14px/1.5 Inter,Arial,sans-serif;color:#151d35;background:#fff}
     #sede-gate::backdrop{background:#0b1c38f2}
     #sede-gate h2{margin:0 0 8px;font-size:22px;line-height:1.25;letter-spacing:0;text-align:center}
     #sede-gate p{margin:0 0 12px;text-align:center}
@@ -60,7 +50,10 @@
     #sede-gate select,#sede-gate .gate-main{box-sizing:border-box;width:100%;font:700 14px Inter,Arial,sans-serif;border-radius:12px;padding:12px;margin:6px 0 12px;border:1.5px solid #195cc4}
     #sede-gate select{background:#fff;color:#151d35}
     #sede-gate .gate-main{background:#195cc4;color:#fff;cursor:pointer}
-    #sede-gate :disabled{opacity:.45;cursor:not-allowed}`;
+    #sede-gate :disabled{opacity:.45;cursor:not-allowed}
+    #sede-gate .gate-cancel{display:block;margin:0 auto;border:0;background:none;color:#195cc4;font:700 13px Inter,Arial,sans-serif;text-decoration:underline;cursor:pointer}
+    @media(max-width:480px){#sede-gate{padding:18px 16px;font-size:13px}#sede-gate h2{font-size:19px}}
+    @media(max-height:620px){#sede-gate{padding:14px 18px}#sede-gate h2{font-size:18px}#sede-gate .gate-data{max-height:100px}#sede-gate .gate-check{margin:8px 0}#sede-gate select,#sede-gate .gate-main{padding:8px;margin:4px 0 8px}}`;
   document.head.append(style);
 
   const bar = document.createElement('div');
@@ -75,14 +68,8 @@
     new ResizeObserver(() => { content.style.marginTop = `${bar.offsetHeight}px`; }).observe(bar);
   }
 
-  const dialog = document.createElement('dialog');
-  dialog.id = 'sede-dialog';
-  document.body.append(dialog);
-
   const apply = (sede, note = 'Tu sede') => {
     current = sede;
-    store.set(KEY, sede.id);
-    gateDone();
     status.textContent = `📍 ${note}: ${sede.name} · ${pretty(sede.phone)}`;
     links.forEach((a) => {
       const url = a.getAttribute('href');
@@ -99,91 +86,8 @@
     document.querySelector(`[data-city-select="${sede.id}"]`)?.click();
   };
 
-  const openList = (origin) => {
-    const list = [...SEDES];
-    if (origin) list.sort((a, b) => distance(origin, a) - distance(origin, b));
-    list.push(PAIS);
-    dialog.innerHTML = '<h2>¿En qué ciudad quieres atención?</h2>';
-    list.forEach((sede) => {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.textContent = sede.name;
-      button.addEventListener('click', () => {
-        manual = true;
-        store.set(MODE, 'manual');
-        apply(sede);
-        const action = pending;
-        pending = null;
-        dialog.close();
-        action?.(sede);
-      });
-      dialog.append(button);
-    });
-    const cancel = document.createElement('button');
-    cancel.type = 'button';
-    cancel.textContent = 'Cancelar';
-    cancel.addEventListener('click', () => dialog.close());
-    dialog.append(cancel);
-    if (!dialog.open) dialog.showModal();
-  };
-  dialog.addEventListener('close', () => { pending = null; });
-
-  const locate = (byUser) => {
-    if (byUser) manual = false;
-    const fail = () => {
-      if (current) return;
-      status.textContent = '📍 No pudimos obtener tu ubicación. Elige tu sede';
-      if (byUser) openList();
-    };
-    if (!navigator.geolocation) { fail(); return; }
-    navigator.geolocation.getCurrentPosition(({ coords }) => {
-      if (manual) return; // respeta lo que el usuario eligió a mano
-      const here = { lat: coords.latitude, lng: coords.longitude };
-      const nearest = SEDES.reduce((a, b) => (distance(here, a) <= distance(here, b) ? a : b));
-      if (distance(here, nearest) > MAX_KM) {
-        if (!current) {
-          status.textContent = '📍 No tenemos una sede cerca de ti. Elige dónde quieres atención';
-          if (byUser) openList(here);
-        } else if (byUser) openList(here);
-        return;
-      }
-      store.set(MODE, 'gps');
-      apply(nearest, 'Sede más cercana');
-    }, (error) => {
-      if (error.code === 1) revoke(); // permiso denegado
-      if (gate) return;
-      if (byUser) status.textContent = '📍 Activa el permiso de ubicación o elige tu sede';
-      fail();
-    }, { timeout: 10000, maximumAge: 300000 });
-  };
-
-  bar.addEventListener('click', (event) => {
-    const action = event.target.dataset.action;
-    if (action === 'gps') locate(true);
-    if (action === 'list') openList();
-  });
-
-  // Sin sede definida, se pregunta antes de abrir WhatsApp o llamar.
-  links.forEach((a) => a.addEventListener('click', (event) => {
-    if (current) return;
-    event.preventDefault();
-    openList();
-    pending = () => {
-      if (a.href.startsWith('tel:')) location.href = a.href;
-      else window.open(a.href, '_blank', 'noopener,noreferrer');
-    };
-  }));
-
-  // Lo usa el formulario de consulta (js__script.js).
-  window.withSede = (action) => {
-    if (current) { action(current); return; }
-    openList();
-    pending = action;
-  };
-
-  // Pantalla de entrada: exige consentimiento y sede (o ubicación).
-  let gate = null;
-  function gateDone() {
+  // Ventana de consentimiento y sede.
+  function closeGate() {
     if (!gate) return;
     const element = gate;
     gate = null;
@@ -192,7 +96,8 @@
     document.documentElement.style.overflow = '';
   }
 
-  const showGate = () => {
+  function showGate({ cancellable = false, after } = {}) {
+    if (gate) return;
     const base = location.pathname.endsWith('/') ? '' : './';
     gate = document.createElement('dialog');
     gate.id = 'sede-gate';
@@ -204,7 +109,7 @@
         <strong>Qué datos usamos y para qué</strong>
         <ul>
           <li><b>Ubicación</b> (solo si la autorizas): para sugerirte la sede más cercana. Se calcula en tu navegador; no guardamos ni recibimos tus coordenadas.</li>
-          <li><b>Sede elegida y tu aceptación:</b> se guardan en este navegador para no preguntarte de nuevo.</li>
+          <li><b>Sede elegida y tu aceptación:</b> solo se usan mientras la página está abierta; no se guardan.</li>
           <li><b>Formulario de consulta</b> (nombre, trámite y mensaje): se usa para armar el mensaje de WhatsApp que tú decides enviar, con el fin de orientarte.</li>
           <li><b>WhatsApp o llamada:</b> la sede recibe tu número y lo que le cuentes, para atender tu solicitud.</li>
         </ul>
@@ -216,7 +121,8 @@
       <label for="gate-select">O elige dónde quieres atención</label>
       <select id="gate-select" disabled><option value="">Selecciona una opción</option></select>
       <button type="button" class="gate-main" id="gate-enter" disabled>Entrar</button>
-      <p class="gate-msg" role="alert"></p>`;
+      <p class="gate-msg" role="alert"></p>
+      ${cancellable ? '<button type="button" class="gate-cancel">Cancelar</button>' : ''}`;
     document.body.append(gate);
 
     const check = gate.querySelector('#gate-consent');
@@ -233,70 +139,91 @@
     check.addEventListener('change', refresh);
     select.addEventListener('change', refresh);
 
-    const accept = () => store.set(CONSENT, new Date().toISOString());
+    const choose = (sede, fromLocation) => {
+      byLocation = fromLocation;
+      closeGate();
+      apply(sede, fromLocation ? 'Sede más cercana' : 'Tu sede');
+      after?.(sede);
+    };
+    gate.querySelector('.gate-cancel')?.addEventListener('click', closeGate);
+    let request = 0; // descarta respuestas de ubicación que ya no aplican
     enter.addEventListener('click', () => {
       const sede = [...SEDES, PAIS].find((item) => item.id === select.value);
       if (!check.checked || !sede) return;
-      manual = true;
-      accept();
-      store.set(MODE, 'manual');
-      apply(sede);
+      request += 1;
+      choose(sede, false);
     });
     gps.addEventListener('click', () => {
       if (!check.checked) return;
-      manual = false;
+      const mine = ++request;
+      const element = gate;
+      const stale = () => mine !== request || gate !== element || !check.checked;
       message.textContent = 'Buscando tu ubicación…';
-      const fail = () => { message.textContent = 'No pudimos obtener tu ubicación. Actívala o elige una opción de la lista.'; };
+      const fail = () => { if (!stale()) message.textContent = 'No pudimos obtener tu ubicación. Actívala o elige una opción de la lista.'; };
       if (!navigator.geolocation) { fail(); return; }
       navigator.geolocation.getCurrentPosition(({ coords }) => {
-        if (!gate || manual) return;
+        if (stale()) return;
         const here = { lat: coords.latitude, lng: coords.longitude };
         const nearest = SEDES.reduce((a, b) => (distance(here, a) <= distance(here, b) ? a : b));
         if (distance(here, nearest) > MAX_KM) {
           message.textContent = 'No tenemos una sede cerca de ti. Elige una de la lista o "Todo el país".';
           return;
         }
-        accept();
-        store.set(MODE, 'gps');
-        apply(nearest, 'Sede más cercana');
+        choose(nearest, true);
       }, fail, { timeout: 10000, maximumAge: 300000 });
     });
 
-    // No se puede cerrar con Escape.
+    // La pantalla de entrada no se puede cerrar con Escape.
     const element = gate;
-    element.addEventListener('cancel', (event) => event.preventDefault());
+    element.addEventListener('cancel', (event) => {
+      event.preventDefault();
+      if (cancellable) closeGate();
+    });
     element.addEventListener('close', () => { if (gate === element) element.showModal(); });
     document.documentElement.style.overflow = 'hidden';
     element.showModal();
+  }
+
+  bar.addEventListener('click', (event) => {
+    if (event.target.dataset.action) showGate({ cancellable: true });
+  });
+
+  // Sin sede definida (páginas legales), se pide antes de abrir WhatsApp o llamar.
+  links.forEach((a) => a.addEventListener('click', (event) => {
+    if (current) return;
+    event.preventDefault();
+    showGate({
+      cancellable: true,
+      after: () => {
+        if (a.href.startsWith('tel:')) location.href = a.href;
+        else window.open(a.href, '_blank', 'noopener,noreferrer');
+      }
+    });
+  }));
+
+  // Lo usa el formulario de consulta (js__script.js).
+  window.withSede = (action) => {
+    if (current) action(current);
+    else showGate({ cancellable: true, after: action });
   };
 
   // Si entró con ubicación y luego quita el permiso, vuelve la pantalla de entrada.
-  const revoke = () => {
-    if (LEGAL || gate || store.get(MODE) !== 'gps') return;
-    current = null;
-    store.set(KEY, '');
-    status.textContent = '📍 Elige tu sede para contactarnos';
-    if (dialog.open) dialog.close();
-    showGate();
-  };
-  let permission = null;
-  const checkPermission = () => {
-    if (permission && permission.state !== 'granted') revoke();
-  };
-  navigator.permissions?.query({ name: 'geolocation' }).then((result) => {
-    permission = result;
-    result.addEventListener('change', checkPermission);
-    // Algunos navegadores no avisan del cambio: se revisa al volver a la página.
-    window.addEventListener('focus', checkPermission);
-    document.addEventListener('visibilitychange', checkPermission);
-    checkPermission();
+  navigator.permissions?.query({ name: 'geolocation' }).then((permission) => {
+    const verify = () => {
+      if (!byLocation || permission.state === 'granted') return;
+      byLocation = false;
+      current = null;
+      status.textContent = '📍 Elige tu sede para contactarnos';
+      closeGate();
+      showGate();
+    };
+    permission.addEventListener('change', verify);
+    window.addEventListener('focus', verify);
+    document.addEventListener('visibilitychange', verify);
   }).catch(() => { /* navegador sin API de permisos */ });
 
-  const saved = [...SEDES, PAIS].find((s) => s.id === store.get(KEY));
-  if (store.get(CONSENT) && saved) {
-    apply(saved);
-    if (store.get(MODE) === 'gps') locate(false);
-  } else if (!LEGAL) {
-    showGate();
-  }
+  // Al volver con "atrás", la página se carga de nuevo y vuelve a preguntar.
+  window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
+
+  if (!LEGAL) showGate();
 })();
