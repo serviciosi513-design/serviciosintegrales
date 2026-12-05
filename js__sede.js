@@ -1,5 +1,5 @@
 // Sede según la ubicación del usuario: ajusta los enlaces de WhatsApp y llamada.
-// El asistente del osito (.assistant-contact) conserva siempre su número.
+// Aplica a toda la página, incluido el asistente del osito.
 (() => {
   // Coordenadas de Google Maps; la de Armenia Centro es aproximada.
   // Si la sede más cercana está a más de MAX_KM, el usuario elige.
@@ -13,11 +13,12 @@
   ];
   // Opción general: usa el teléfono principal de Armenia.
   const PAIS = { id: 'pais', name: 'Todo el país', phone: '3160657164' };
-  // Las páginas legales se pueden leer sin pasar por la pantalla de entrada.
-  const LEGAL = /aviso-privacidad|politica-tratamiento|terminos-condiciones/.test(location.pathname);
+  // Los documentos abiertos desde la pantalla de entrada (?lectura) se leen sin bloqueo.
+  const READING = new URLSearchParams(location.search).has('lectura') &&
+    /aviso-privacidad|politica-tratamiento|terminos-condiciones/.test(location.pathname);
   const MAX_KM = 60;
-  // Estos enlaces no cambian: osito y listados donde cada sede ya tiene su número.
-  const FIXED = '.assistant-contact, .location-card, #location-menu, #selected-location-whatsapp, #selected-location-phone, #sede-gate';
+  // Estos no cambian: listados donde cada sede ya tiene su propio número.
+  const FIXED = '.location-card, #location-menu, #selected-location-whatsapp, #selected-location-phone, #sede-gate';
   // Nada se guarda: cada carga de página pide consentimiento y sede.
   let current = null;
   let byLocation = false; // la sede actual salió de la ubicación del dispositivo
@@ -33,6 +34,18 @@
 
   const links = [...document.querySelectorAll('a[href*="wa.me/"], a[href^="tel:"]')]
     .filter((a) => !a.closest(FIXED));
+
+  // Textos con número visible (botones "Llamar", pie de página, párrafos).
+  const PHONE = /3\d{2} \d{3} \d{4}/g;
+  const texts = [];
+  const finder = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (finder.nextNode()) {
+    const node = finder.currentNode;
+    const parent = node.parentElement;
+    if (parent.closest(`${FIXED}, script, style`)) continue;
+    const isLink = parent.closest('a[href*="wa.me/"], a[href^="tel:"]');
+    if (node.nodeValue.match(PHONE) && (isLink || node.nodeValue.includes('316 065 7164'))) texts.push(node);
+  }
 
   const style = document.createElement('style');
   style.textContent = `
@@ -76,13 +89,8 @@
       a.setAttribute('href', url.startsWith('tel:')
         ? `tel:+57${sede.phone}`
         : url.replace(/wa\.me\/\d+/, `wa.me/57${sede.phone}`));
-      // Actualiza el número visible (p. ej. en el pie de página).
-      const walker = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
-      while (walker.nextNode()) {
-        const node = walker.currentNode;
-        node.nodeValue = node.nodeValue.replace(/3\d{2} \d{3} \d{4}/, pretty(sede.phone));
-      }
     });
+    texts.forEach((node) => { node.nodeValue = node.nodeValue.replace(PHONE, pretty(sede.phone)); });
     document.querySelector(`[data-city-select="${sede.id}"]`)?.click();
   };
 
@@ -113,8 +121,8 @@
           <li><b>Formulario de consulta</b> (nombre, trámite y mensaje): se usa para armar el mensaje de WhatsApp que tú decides enviar, con el fin de orientarte.</li>
           <li><b>WhatsApp o llamada:</b> la sede recibe tu número y lo que le cuentes, para atender tu solicitud.</li>
         </ul>
-        <a href="${base}html__aviso-privacidad.html" target="_blank" rel="noopener">Aviso de Privacidad</a> ·
-        <a href="${base}html__politica-tratamiento-datos.html" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>
+        <a href="${base}html__aviso-privacidad.html?lectura" target="_blank" rel="noopener">Aviso de Privacidad</a> ·
+        <a href="${base}html__politica-tratamiento-datos.html?lectura" target="_blank" rel="noopener">Política de Tratamiento de Datos</a>
       </div>
       <label class="gate-check"><input type="checkbox" id="gate-consent"> <span>He leído y autorizo el tratamiento de mis datos como se describe.</span></label>
       <button type="button" class="gate-main" id="gate-gps" disabled>📍 Usar mi ubicación</button>
@@ -188,7 +196,7 @@
     if (event.target.dataset.action) showGate({ cancellable: true });
   });
 
-  // Sin sede definida (páginas legales), se pide antes de abrir WhatsApp o llamar.
+  // Sin sede definida (modo lectura), se pide antes de abrir WhatsApp o llamar.
   links.forEach((a) => a.addEventListener('click', (event) => {
     if (current) return;
     event.preventDefault();
@@ -225,5 +233,5 @@
   // Al volver con "atrás", la página se carga de nuevo y vuelve a preguntar.
   window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
 
-  if (!LEGAL) showGate();
+  if (!READING) showGate();
 })();
