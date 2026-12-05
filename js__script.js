@@ -466,8 +466,10 @@ if (inquiryForm) {
       'Trámite de interés: ' + service,
       message ? 'Consulta: ' + message : ''
     ].filter(Boolean);
-    const whatsappUrl = 'https://wa.me/573160657164?text=' + encodeURIComponent(lines.join('\n'));
-    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    window.withSede((sede) => {
+      const whatsappUrl = 'https://wa.me/57' + sede.phone + '?text=' + encodeURIComponent(lines.join('\n'));
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    });
   });
 }
 
@@ -562,7 +564,7 @@ if (parallaxScene) {
       displayPhone: '316 065 7164',
       whatsapp: 'https://wa.me/573160657164',
       map: 'https://maps.app.goo.gl/wyiJF9q3mJzUWV769',
-      image: 'assets__locations/sede-armenia-norte.jpg',
+      image: 'assets__locations__sede-armenia-norte.jpg',
       imageAlt: 'Fachada de la sede Armenia Norte'
     },
     itagui: {
@@ -572,7 +574,7 @@ if (parallaxScene) {
       displayPhone: '304 438 2174',
       whatsapp: 'https://wa.me/573044382174',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Cra.%2052D%20%23%2076-67%2C%20Local%201173%2C%20Centro%20Comercial%20Platino%20Plaza%2C%20Itag%C3%BC%C3%AD%2C%20Antioquia%2C%20Colombia',
-      image: 'assets__locations/sede-itagui.jpg',
+      image: 'assets__locations__sede-itagui.jpg',
       imageAlt: 'Fachada de la sede de Itagüí'
     },
     bogota: {
@@ -582,7 +584,7 @@ if (parallaxScene) {
       displayPhone: '304 283 8902',
       whatsapp: 'https://wa.me/573042838902',
       map: 'https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7',
-      image: 'assets__locations/sede-bogota.jpg',
+      image: 'assets__locations__sede-bogota.jpg',
       imageAlt: 'Fachada de la sede de Bogotá'
     },
     pereira: {
@@ -592,7 +594,7 @@ if (parallaxScene) {
       displayPhone: '321 950 6736',
       whatsapp: 'https://wa.me/573219506736',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
-      image: 'assets__locations/sede-pereira.png',
+      image: 'assets__locations__sede-pereira.png',
       imageAlt: 'Fachada de la sede de Pereira'
     },
     manizales: {
@@ -602,7 +604,7 @@ if (parallaxScene) {
       displayPhone: '324 670 2676',
       whatsapp: 'https://wa.me/573246702676',
       map: 'https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6',
-      image: 'assets__locations/sede-manizales.jpg',
+      image: 'assets__locations__sede-manizales.jpg',
       imageAlt: 'Fachada de la sede de Manizales'
     },
     'armenia-centro': {
@@ -612,7 +614,7 @@ if (parallaxScene) {
       displayPhone: '321 594 4976',
       whatsapp: 'https://wa.me/573215944976',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Calle%2018%20%23%2013-25%2C%20Local%2018%2C%20Armenia%2C%20Quind%C3%ADo%2C%20Colombia',
-      image: 'assets__locations/sede-armenia-centro.jpg',
+      image: 'assets__locations__sede-armenia-centro.jpg',
       imageAlt: 'Fachada de la sede Armenia Centro'
     }
   };
