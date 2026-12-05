@@ -57,8 +57,50 @@ document.querySelectorAll('.entity-grid').forEach((grid) => {
     cloneIndex += 1;
   }
   [...firstSet.children].forEach((card) => secondSet.append(cloneCard(card)));
-  const duration = Math.max(25, Math.round(firstSet.scrollWidth / 38));
+  const duration = Math.max(22, Math.round(firstSet.scrollWidth / 120));
   track.style.setProperty('--entity-marquee-duration', `${duration}s`);
+
+  // Destaca las tarjetas al cruzar el centro y reduce su escala hacia los bordes.
+  const focusCards = [...firstSet.children, ...secondSet.children];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let focusFrame = 0;
+  const updateCardFocus = () => {
+    focusFrame = 0;
+    if (reducedMotion.matches || document.visibilityState !== 'visible') return;
+    const bounds = grid.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
+    const center = bounds.left + bounds.width / 2;
+    const reach = Math.max(1, bounds.width * 0.82);
+    focusCards.forEach((card) => {
+      const rect = card.getBoundingClientRect();
+      const distance = Math.min(1, Math.abs(center - (rect.left + rect.width / 2)) / reach);
+      const focus = 1 - distance;
+      card.style.setProperty('--entity-card-scale', (0.48 + focus * 0.56).toFixed(3));
+      card.style.setProperty('--entity-card-opacity', (0.4 + focus * 0.6).toFixed(3));
+      card.style.zIndex = String(Math.round(focus * 20));
+    });
+    focusFrame = window.requestAnimationFrame(updateCardFocus);
+  };
+  const startCardFocus = () => {
+    if (!focusFrame && !reducedMotion.matches && document.visibilityState === 'visible') {
+      focusFrame = window.requestAnimationFrame(updateCardFocus);
+    }
+  };
+  if ('IntersectionObserver' in window) {
+    const focusObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) startCardFocus();
+      else if (focusFrame) { window.cancelAnimationFrame(focusFrame); focusFrame = 0; }
+    });
+    focusObserver.observe(grid);
+  } else startCardFocus();
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') startCardFocus();
+    else if (focusFrame) { window.cancelAnimationFrame(focusFrame); focusFrame = 0; }
+  });
+  reducedMotion.addEventListener?.('change', () => {
+    if (reducedMotion.matches && focusFrame) { window.cancelAnimationFrame(focusFrame); focusFrame = 0; }
+    else startCardFocus();
+  });
 });
 
 if (heroVideo) {
@@ -356,7 +398,7 @@ if (parallaxScene) {
       displayPhone: '316 065 7164',
       whatsapp: 'https://wa.me/573160657164',
       map: 'https://maps.app.goo.gl/wyiJF9q3mJzUWV769',
-      image: 'assets/locations/sede-armenia.jpg',
+      image: 'assets__locations__sede-armenia.jpg',
       imageAlt: 'Fachada de la sede Armenia Norte'
     },
     itagui: {
@@ -366,7 +408,7 @@ if (parallaxScene) {
       displayPhone: '304 438 2174',
       whatsapp: 'https://wa.me/573044382174',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Cra.%2052D%20%23%2076-67%2C%20Local%201173%2C%20Centro%20Comercial%20Platino%20Plaza%2C%20Itag%C3%BC%C3%AD%2C%20Antioquia%2C%20Colombia',
-      image: 'assets/locations/sede-itagui.jpg',
+      image: 'assets__locations__sede-itagui.jpg',
       imageAlt: 'Fachada de la sede de Itagüí'
     },
     bogota: {
@@ -376,8 +418,8 @@ if (parallaxScene) {
       displayPhone: '304 283 8902',
       whatsapp: 'https://wa.me/573042838902',
       map: 'https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7',
-      image: 'assets/original-pages/afiliaciones_sede.webp',
-      imageAlt: 'Asesora en un punto de atención en Bogotá'
+      image: 'assets__locations__sede-bogota.jpg',
+      imageAlt: 'Fachada de la sede de Bogotá'
     },
     pereira: {
       name: 'Pereira',
@@ -386,7 +428,7 @@ if (parallaxScene) {
       displayPhone: '321 950 6736',
       whatsapp: 'https://wa.me/573219506736',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
-      image: 'assets/locations/sede-pereira.png',
+      image: 'assets__locations__sede-pereira.png',
       imageAlt: 'Fachada de la sede de Pereira'
     },
     manizales: {
@@ -396,7 +438,7 @@ if (parallaxScene) {
       displayPhone: '324 670 2676',
       whatsapp: 'https://wa.me/573246702676',
       map: 'https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6',
-      image: 'assets/locations/sede-manizales.jpg',
+      image: 'assets__locations__sede-manizales.jpg',
       imageAlt: 'Fachada de la sede de Manizales'
     },
     'armenia-centro': {
@@ -406,8 +448,8 @@ if (parallaxScene) {
       displayPhone: '321 594 4976',
       whatsapp: 'https://wa.me/573215944976',
       map: 'https://www.google.com/maps/dir/?api=1&destination=Calle%2018%20%23%2013-25%2C%20Local%2018%2C%20Armenia%2C%20Quind%C3%ADo%2C%20Colombia',
-      image: 'assets/original-pages/afiliaciones_sede.webp',
-      imageAlt: 'Asesora en un punto de atención en Armenia Centro'
+      image: 'assets__locations__sede-armenia.jpg',
+      imageAlt: 'Fachada de una sede de Armenia'
     }
   };
 
@@ -440,4 +482,35 @@ if (parallaxScene) {
       selectedMap.href = location.map;
     });
   });
+})();
+
+// Presenta las secciones al entrar en pantalla sin repetir la animación.
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealItems = document.querySelectorAll([
+    '.stats-heading', '.stat-card', '.section-heading', '.service-card',
+    '.about-copy', '.principles', '.location-showcase-heading',
+    '.locations-explorer-heading', '.colombia-map-card', '.selected-location-card',
+    '.inquiry-intro', '.inquiry-form', '.faq-heading', '.faq-list'
+  ].join(','));
+  if (!revealItems.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+  const delayByParent = new Map();
+  revealItems.forEach((item) => {
+    const parent = item.parentElement;
+    const delay = delayByParent.get(parent) || 0;
+    item.style.setProperty('--reveal-delay', `${Math.min(delay, 4) * 75}ms`);
+    delayByParent.set(parent, delay + 1);
+    item.classList.add('scroll-reveal');
+  });
+
+  const observer = new IntersectionObserver((entries, activeObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      activeObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+  revealItems.forEach((item) => observer.observe(item));
 })();
