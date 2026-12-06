@@ -1,0 +1,20 @@
+# SERVICIOS INTEGRALES
+
+Sitio estático listo para publicar (GitHub Pages u otro hosting).
+
+## Archivos
+
+- index.html: página principal (debe quedar en la raíz).
+- html__*.html: páginas de servicios e información legal.
+- css__*.css: hojas de estilo.
+- js__script.js y js__sede.js: interacciones y selección de sede.
+- assets__*: imágenes, logos, video y recursos visuales.
+- favicon.ico y robots.txt.
+
+## Ver en tu computador (opcional)
+
+Con Node.js instalado, haz doble clic en iniciar-pagina.bat y se abre http://localhost:4173.
+
+## Publicar
+
+Sube todo el contenido de esta carpeta al repositorio. En GitHub: Settings → Pages, elige la rama y la carpeta raíz (/(root)).
