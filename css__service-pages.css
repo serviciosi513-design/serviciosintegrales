@@ -12,7 +12,7 @@
 @keyframes emblem-aura{0%,100%{transform:scale(.96);opacity:.72}50%{transform:scale(1.04);opacity:1}}
 @keyframes emblem-shine{to{rotate:360deg}}
 @keyframes sparkle{0%,100%{opacity:.35;transform:scale(.75) rotate(-12deg)}50%{opacity:1;transform:scale(1.16) rotate(12deg)}}
-@media(prefers-reduced-motion:reduce){.brand-emblem-motion,.brand-emblem-motion:before,.brand-emblem-motion img,.brand-emblem-aura,.brand-emblem-spark{animation:none}}
+
 
 /* Marco visual compartido para las imágenes principales */
 .service-hero-image{position:relative;overflow:visible!important;padding:15px;border:1px solid #b9d0ff!important;border-radius:34px!important;background:linear-gradient(145deg,#fff,#eaf3ff 58%,#e2faf5);box-shadow:0 24px 60px #123b8d20,0 4px 15px #214ce510!important;transition:transform .35s ease,box-shadow .35s ease;animation:service-image-in .8s cubic-bezier(.2,.75,.25,1) both}
@@ -23,7 +23,7 @@
 @keyframes service-image-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes service-image-ring{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.025);opacity:1}}
 @media(max-width:767px){.service-hero-image{width:min(100%,350px);margin-inline:auto}}
-@media(prefers-reduced-motion:reduce){.service-hero-image,.service-hero-image:before,.service-hero-image img{animation:none!important}.service-hero-image{transition:none!important}}
+
 
 /* Botón de llamada morado en todas las páginas de orientación */
 a.cti{background:#6019bd!important;border:3px solid transparent!important;color:#fff!important;box-shadow:0 10px 24px rgba(96,25,189,.24);transition:background-color .22s ease,box-shadow .22s ease,transform .22s ease}

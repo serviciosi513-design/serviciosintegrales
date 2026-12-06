@@ -26,5 +26,5 @@
 @keyframes box-family-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes box-ring{0%,100%{transform:scale(1);opacity:.55}50%{transform:scale(1.025);opacity:1}}
 @media(max-width:767px){.box-hero-image{width:min(100%,350px);margin-inline:auto}.box-flow{gap:16px}.box-theme .box-final-cta{text-align:center}}
-@media(prefers-reduced-motion:reduce){.box-hero-image,.box-hero-image:before,.box-hero-image img{animation:none!important}.box-flow>.gharsh-glow-card,.box-hero-image,.box-theme .box-action{transition:none!important}}
+
 

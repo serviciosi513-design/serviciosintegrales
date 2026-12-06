@@ -102,7 +102,7 @@ document.querySelectorAll('.entity-grid').forEach((grid) => {
 
   // Destaca las tarjetas al cruzar el centro y reduce su escala hacia los bordes.
   const focusCards = [...firstSet.children, ...secondSet.children];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   let focusFrame = 0;
   const updateCardFocus = () => {
     focusFrame = 0;
@@ -489,7 +489,7 @@ if (parallaxScene) {
     2: [-28, 42],
     3: [12, -4]
   };
-  const reduceParallax = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduceParallax = ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   let parallaxFrame = 0;
 
   function paintParallax() {
@@ -532,7 +532,7 @@ if (parallaxScene) {
 (() => {
   const counters = document.querySelectorAll('.stat-number[data-count]');
   if (!counters.length) return;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }).matches;
   const animate = (el) => {
     const target = Number(el.dataset.count || 0);
     const duration = reduceMotion ? 0 : 1450;
@@ -545,6 +545,8 @@ if (parallaxScene) {
       if (progress < 1) requestAnimationFrame(frame);
     };
     requestAnimationFrame(frame);
+    // Si el navegador pausa las animaciones (ahorro de batería), igual muestra el valor final.
+    window.setTimeout(() => { el.textContent = target.toLocaleString('es-CO'); }, duration + 700);
   };
   if (!('IntersectionObserver' in window)) { counters.forEach(animate); return; }
   const observer = new IntersectionObserver((entries) => {
@@ -597,9 +599,9 @@ if (parallaxScene) {
     pereira: {
       name: 'Pereira',
       address: 'Calle 19 #5-73, Local 207B, Centro Empresarial Plazoleta, Pereira, Risaralda',
-      phone: '+573219506736',
-      displayPhone: '321 950 6736',
-      whatsapp: 'https://wa.me/573219506736',
+      phone: '+573148934777',
+      displayPhone: '314 893 4777',
+      whatsapp: 'https://wa.me/573148934777',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
       image: 'assets__locations__sede-pereira.png',
       imageAlt: 'Fachada de la sede de Pereira'
@@ -642,6 +644,7 @@ if (parallaxScene) {
         otherPin.setAttribute('aria-pressed', String(selected));
       });
       locationImage.style.opacity = '0.35';
+      window.setTimeout(() => { locationImage.style.opacity = '1'; }, 900);
       window.setTimeout(() => {
         locationImage.onload = () => { locationImage.style.opacity = '1'; };
         locationImage.src = location.image;
@@ -659,7 +662,7 @@ if (parallaxScene) {
 
 // Presenta las secciones al entrar en pantalla sin repetir la animación.
 (() => {
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduceMotion = ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }).matches;
   const revealItems = document.querySelectorAll([
     '.stats-heading', '.stat-card', '.section-heading', '.service-card',
     '.about-copy', '.principles', '.location-showcase-heading',
@@ -686,4 +689,83 @@ if (parallaxScene) {
   }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
 
   revealItems.forEach((item) => observer.observe(item));
+})();
+
+
+// Garantía de animaciones: nada queda oculto aunque el navegador falle o ahorre batería.
+(() => {
+  const pending = () => document.querySelectorAll('.scroll-reveal:not(.is-visible)');
+  let queued = false;
+
+  // Muestra todo lo que ya está en pantalla (o más arriba) sin depender de IntersectionObserver.
+  const revealInView = () => {
+    queued = false;
+    const limit = window.innerHeight || document.documentElement.clientHeight || 800;
+    pending().forEach((item) => {
+      if (item.getBoundingClientRect().top < limit * 0.94) item.classList.add('is-visible');
+    });
+  };
+  // Contadores: si siguen en 0 estando a la vista, se muestra el valor final.
+  const seen = new WeakMap();
+  const fixCounters = () => {
+    const limit = window.innerHeight || 800;
+    document.querySelectorAll('.stat-number[data-count]').forEach((el) => {
+      const target = Number(el.dataset.count || 0);
+      const r = el.getBoundingClientRect();
+      if (r.top > limit || r.bottom < 0) return;
+      const first = seen.get(el) || Date.now();
+      seen.set(el, first);
+      if (Date.now() - first > 2200 && target && Number(String(el.textContent).replace(/\D/g, '')) === 0) {
+        el.textContent = target.toLocaleString('es-CO');
+      }
+    });
+  };
+  window.setInterval(fixCounters, 700);
+
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    (window.requestAnimationFrame || window.setTimeout)(revealInView);
+    window.setTimeout(revealInView, 120); // por si el navegador pausa requestAnimationFrame
+  };
+
+  ['scroll', 'resize', 'orientationchange', 'touchmove', 'wheel', 'load', 'pageshow', 'hashchange']
+    .forEach((name) => window.addEventListener(name, queue, { passive: true }));
+  document.addEventListener('visibilitychange', queue);
+  document.addEventListener('DOMContentLoaded', queue);
+
+  // Respaldo periódico: se detiene solo cuando ya no queda nada por mostrar.
+  const poll = window.setInterval(() => {
+    revealInView();
+    if (!pending().length) window.clearInterval(poll);
+  }, 500);
+  queue();
+
+  // Respaldo final: si algo sigue oculto 6 s después de cargar, se muestra para no perder contenido.
+  window.addEventListener('load', () => {
+    window.setTimeout(() => {
+      const limit = (window.innerHeight || 800) * 3;
+      pending().forEach((item) => {
+        if (item.getBoundingClientRect().top < limit) item.classList.add('is-visible');
+      });
+    }, 6000);
+  });
+
+  // Video de portada: reintenta aunque el modo ahorro bloquee el autoplay.
+  const video = document.querySelector('.hero-video');
+  if (video) {
+    const tryPlay = () => {
+      if (!video.paused || document.visibilityState === 'hidden') return;
+      const p = video.play();
+      if (p && p.catch) p.catch(() => {});
+    };
+    let tries = 0;
+    const retry = window.setInterval(() => {
+      tryPlay();
+      if (!video.paused || ++tries > 12) window.clearInterval(retry);
+    }, 1200);
+    ['click', 'touchend', 'scroll', 'keydown'].forEach((name) => {
+      window.addEventListener(name, tryPlay, { once: true, passive: true });
+    });
+  }
 })();
