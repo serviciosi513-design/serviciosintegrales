@@ -912,8 +912,6 @@ body.locations-open .assistant-contact{opacity:0;visibility:hidden;pointer-event
 .entity-grid.is-entity-carousel .entity-tile-meta strong{font-size:15px}
 .entity-grid.is-entity-carousel .entity-tile-meta span{font-size:11px}
 /* El recurso de Salud Total tiene mucho margen transparente: se recorta al panel para darle presencia. */
-.entity-grid.is-entity-carousel .entity-tile[aria-label*="Salud Total"] .entity-tile-logo{padding:0}
-.entity-grid.is-entity-carousel .entity-tile[aria-label*="Salud Total"] .entity-tile-logo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center}
 @keyframes entity-marquee-flow{from{transform:translateX(-50%)}to{transform:translateX(0)}}
 @media(max-width:900px){
   .entity-grid.is-entity-carousel .entity-tile{flex-basis:clamp(215px,34vw,260px);width:clamp(215px,34vw,260px)}
@@ -1030,3 +1028,30 @@ body.locations-open .assistant-contact{opacity:0;visibility:hidden;pointer-event
 .assistant-whatsapp svg{width:36px;height:36px}
 @media(max-width:900px){.assistant-whatsapp{width:54px;height:54px;flex-basis:54px;margin-bottom:18px}.assistant-whatsapp svg{width:31px;height:31px}.social-follow{right:75px!important}}
 @media(max-width:560px){.assistant-whatsapp{width:48px;height:48px;flex-basis:48px;margin-bottom:12px}.assistant-whatsapp svg{width:28px;height:28px}.social-follow{right:55px!important}}
+
+/* Logos de entidades: más grandes y siempre centrados dentro de su recuadro. */
+.entity-tile-logo,
+.entity-grid.is-entity-carousel .entity-tile-logo{display:flex;align-items:center;justify-content:center;padding:12px 14px;box-sizing:border-box}
+.entity-tile-logo img,
+.entity-grid.is-entity-carousel .entity-tile-logo img{display:block;width:100%;height:100%;max-width:100%;max-height:none;margin:0 auto;object-fit:contain;object-position:center center}
+.entity-tile-meta,.entity-tile-meta strong,.entity-tile-meta span{text-align:center}
+.entity-grid.is-entity-carousel .entity-tile-meta{align-items:center;justify-content:flex-end;text-align:center}
+.entity-wordmark{width:100%;height:100%;align-items:center;justify-content:center;text-align:center}
+.eps-sos strong{font-size:clamp(56px,5.8vw,74px)}
+.eps-sos i{font-size:22px;margin-top:22px}
+.eps-sura strong{font-size:clamp(54px,5.6vw,68px)}
+.eps-sura i{font-size:46px}
+.arl-positiva{gap:8px}
+.arl-positiva b{width:46px;height:46px;font-size:36px}
+.arl-positiva strong{font-size:clamp(22px,2.2vw,26px)}
+.arl-axa strong{padding:9px 16px;font-size:clamp(36px,3.8vw,48px)}
+.caja-comfenalco strong{font-size:clamp(28px,3vw,36px)}
+.caja-comfenalco i{font-size:17px}
+@media(max-width:700px){.arl-positiva b{width:40px;height:40px;font-size:31px}.arl-positiva strong{font-size:23px}.eps-sura strong{font-size:54px}.arl-axa strong{font-size:38px}.eps-sos strong{font-size:56px}.caja-comfenalco strong{font-size:29px}}
+
+/* Sede Armenia Centro en el carrusel: encuadra el aviso y las vitrinas de la fachada. */
+.location-showcase-card.location-armenia-centro img{object-position:center 46%!important}
+
+/* Pin y tarjeta de Pereira - Dosquebradas. */
+.pin-dosquebradas{top:83%;left:36%}
+.location-showcase-card.location-pereira-dosquebradas img{object-position:center 46%!important}

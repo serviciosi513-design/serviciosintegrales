@@ -597,14 +597,24 @@ if (parallaxScene) {
       imageAlt: 'Fachada de la sede de Bogotá'
     },
     pereira: {
-      name: 'Pereira',
+      name: 'Pereira Centro',
       address: 'Calle 19 #5-73, Local 207B, Centro Empresarial Plazoleta, Pereira, Risaralda',
       phone: '+573148934777',
       displayPhone: '314 893 4777',
       whatsapp: 'https://wa.me/573148934777',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
       image: 'assets__locations__sede-pereira.png',
-      imageAlt: 'Fachada de la sede de Pereira'
+      imageAlt: 'Fachada de la sede Pereira Centro'
+    },
+    dosquebradas: {
+      name: 'Pereira - Dosquebradas',
+      address: 'Dosquebradas, Risaralda',
+      phone: '+573219506736',
+      displayPhone: '321 950 6736',
+      whatsapp: 'https://wa.me/573219506736',
+      map: 'https://maps.app.goo.gl/ktZg7KK5QaWG3NHs5?g_st=ic',
+      image: 'assets__locations__sede-pereira-dosquebradas.jpg',
+      imageAlt: 'Recepción de la sede Pereira - Dosquebradas'
     },
     manizales: {
       name: 'Manizales',
