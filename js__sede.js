@@ -4,12 +4,12 @@
   // Coordenadas de Google Maps; la de Armenia Centro es aproximada.
   // Si la sede más cercana está a más de MAX_KM, el usuario elige.
   const SEDES = [
-    { id: 'armenia-norte', name: 'Armenia · Norte', phone: '3160657164', lat: 4.5430, lng: -75.6621 },
-    { id: 'armenia-centro', name: 'Armenia · Centro', phone: '3215944976', lat: 4.5350, lng: -75.6740 },
-    { id: 'pereira', name: 'Pereira', phone: '3219506736', lat: 4.8156, lng: -75.6937 },
-    { id: 'manizales', name: 'Manizales', phone: '3246702676', lat: 5.0682, lng: -75.5128 },
-    { id: 'itagui', name: 'Itagüí', phone: '3044382174', lat: 6.1879, lng: -75.5972 },
-    { id: 'bogota', name: 'Bogotá', phone: '3042838902', lat: 4.6057, lng: -74.1875 }
+    { id: 'armenia-norte', address: 'Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío', name: 'Armenia · Norte', phone: '3160657164', lat: 4.5430, lng: -75.6621 },
+    { id: 'armenia-centro', address: 'Calle 18 #13-25, Local 18, Armenia, Quindío', name: 'Armenia · Centro', phone: '3215944976', lat: 4.5350, lng: -75.6740 },
+    { id: 'pereira', address: 'Calle 19 #5-73, Local 207B, Centro Empresarial Plazoleta, Pereira, Risaralda', name: 'Pereira', phone: '3219506736', lat: 4.8156, lng: -75.6937 },
+    { id: 'manizales', address: 'Carrera 22 #29-29, Centro Comercial Parque Caldas, Local PB7, Manizales', name: 'Manizales', phone: '3246702676', lat: 5.0682, lng: -75.5128 },
+    { id: 'itagui', address: 'Cra. 52D #76-67, Local 1173, Centro Comercial Platino Plaza, Itagüí', name: 'Itagüí', phone: '3044382174', lat: 6.1879, lng: -75.5972 },
+    { id: 'bogota', address: 'Transversal 80A #65J-15 Sur, Local 207, segundo piso, Bogotá', name: 'Bogotá', phone: '3042838902', lat: 4.6057, lng: -74.1875 }
   ];
   // Opción general: usa el teléfono principal de Armenia.
   const PAIS = { id: 'pais', name: 'Todo el país', phone: '3160657164' };
@@ -19,7 +19,14 @@
   const MAX_KM = 60;
   // Estos no cambian: listados donde cada sede ya tiene su propio número.
   const FIXED = '.location-card, #location-menu, #selected-location-whatsapp, #selected-location-phone, #sede-gate';
-  // Nada se guarda: cada carga de página pide consentimiento y sede.
+  // La sede se recuerda al pasar de página; al actualizar se pide de nuevo.
+  const KEY = 'si-sede';
+  const session = {
+    get() { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } },
+    set(value) { try { sessionStorage.setItem(KEY, JSON.stringify(value)); } catch { /* sin almacenamiento */ } },
+    clear() { try { sessionStorage.removeItem(KEY); } catch { /* sin almacenamiento */ } }
+  };
+  const IS_LEGAL = /aviso-privacidad|politica-tratamiento|terminos-condiciones/.test(location.pathname);
   let current = null;
   let byLocation = false; // la sede actual salió de la ubicación del dispositivo
   let gate = null;
@@ -35,8 +42,10 @@
   const links = [...document.querySelectorAll('a[href*="wa.me/"], a[href^="tel:"]')]
     .filter((a) => !a.closest(FIXED));
 
-  // Textos con número visible (botones "Llamar", pie de página, párrafos).
+  // Textos con teléfono o dirección. En los documentos legales se conserva el domicilio.
   const PHONE = /3\d{2} \d{3} \d{4}/g;
+  const ADDRESS = /Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío|Calle 1A Norte # 12-32 · Armenia, Quindío/g;
+  const CITY = /(Atención (?:presencial )?en )Armenia/g;
   const texts = [];
   const finder = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (finder.nextNode()) {
@@ -44,8 +53,37 @@
     const parent = node.parentElement;
     if (parent.closest(`${FIXED}, script, style`)) continue;
     const isLink = parent.closest('a[href*="wa.me/"], a[href^="tel:"]');
-    if (node.nodeValue.match(PHONE) && (isLink || node.nodeValue.includes('316 065 7164'))) texts.push(node);
+    const hasPhone = node.nodeValue.match(PHONE) && (isLink || node.nodeValue.includes('316 065 7164'));
+    const hasAddress = !IS_LEGAL && (node.nodeValue.match(ADDRESS) || node.nodeValue.match(CITY));
+    if (hasPhone || hasAddress) texts.push({ node, original: node.nodeValue });
   }
+
+  // Mensaje inicial de WhatsApp según el tema.
+  const TOPICS = [
+    [/traslado/i, 'traslado de EPS'],
+    [/arl/i, 'ARL'],
+    [/pensi/i, 'orientación en pensiones'],
+    [/caja/i, 'cajas de compensación familiar'],
+    [/eps/i, 'afiliación a EPS']
+  ];
+  const greeting = (topic) => `Hola, quiero recibir información sobre ${topic}.`;
+  const findTopic = (value) => TOPICS.find(([pattern]) => pattern.test(value))?.[1];
+  const page = location.pathname.split('/').pop().replace('html__', '').replace('-armenia', '');
+  const pageTopic = IS_LEGAL || /^(index\.html)?$/.test(page) ? undefined : findTopic(page);
+  const setTopic = (a) => {
+    const url = a.getAttribute('href') || '';
+    if (!url.includes('wa.me/')) return;
+    const text = new URL(url, location.href).searchParams.get('text') || '';
+    if (/exterior/i.test(text)) return;
+    const topic = pageTopic || findTopic(text) || 'los servicios de SERVICIOS INTEGRALES';
+    a.setAttribute('href', `${url.split('?')[0]}?text=${encodeURIComponent(greeting(topic))}`);
+  };
+  document.querySelectorAll('a[href*="wa.me/"]').forEach(setTopic);
+  // La ficha del mapa cambia su enlace después de cargar: se ajusta al usarlo.
+  ['pointerdown', 'click'].forEach((type) => document.addEventListener(type, (event) => {
+    const a = event.target.closest?.('a');
+    if (a) setTopic(a);
+  }, true));
 
   const style = document.createElement('style');
   style.textContent = `
@@ -90,7 +128,14 @@
         ? `tel:+57${sede.phone}`
         : url.replace(/wa\.me\/\d+/, `wa.me/57${sede.phone}`));
     });
-    texts.forEach((node) => { node.nodeValue = node.nodeValue.replace(PHONE, pretty(sede.phone)); });
+    texts.forEach(({ node, original }) => {
+      let value = original.replace(PHONE, pretty(sede.phone));
+      if (!IS_LEGAL) {
+        const city = sede.address ? sede.name.split(' ·')[0] : 'Armenia';
+        value = value.replace(ADDRESS, sede.address || SEDES[0].address).replace(CITY, `$1${city}`);
+      }
+      node.nodeValue = value;
+    });
     document.querySelector(`[data-city-select="${sede.id}"]`)?.click();
   };
 
@@ -117,7 +162,7 @@
         <strong>Qué datos usamos y para qué</strong>
         <ul>
           <li><b>Ubicación</b> (solo si la autorizas): para sugerirte la sede más cercana. Se calcula en tu navegador; no guardamos ni recibimos tus coordenadas.</li>
-          <li><b>Sede elegida y tu aceptación:</b> solo se usan mientras la página está abierta; no se guardan.</li>
+          <li><b>Sede elegida y tu aceptación:</b> se recuerdan en esta pestaña mientras navegas; al actualizar la página se piden de nuevo.</li>
           <li><b>Formulario de consulta</b> (nombre, trámite y mensaje): se usa para armar el mensaje de WhatsApp que tú decides enviar, con el fin de orientarte.</li>
           <li><b>WhatsApp o llamada:</b> la sede recibe tu número y lo que le cuentes, para atender tu solicitud.</li>
         </ul>
@@ -150,6 +195,7 @@
     const choose = (sede, fromLocation) => {
       byLocation = fromLocation;
       closeGate();
+      session.set({ id: sede.id, byLocation: fromLocation });
       apply(sede, fromLocation ? 'Sede más cercana' : 'Tu sede');
       after?.(sede);
     };
@@ -221,17 +267,32 @@
       if (!byLocation || permission.state === 'granted') return;
       byLocation = false;
       current = null;
+      session.clear();
       status.textContent = '📍 Elige tu sede para contactarnos';
       closeGate();
       showGate();
     };
+    if (permission.state === 'denied') verify();
     permission.addEventListener('change', verify);
     window.addEventListener('focus', verify);
     document.addEventListener('visibilitychange', verify);
   }).catch(() => { /* navegador sin API de permisos */ });
 
-  // Al volver con "atrás", la página se carga de nuevo y vuelve a preguntar.
-  window.addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
-
-  if (!READING) showGate();
+  // Recupera la sede elegida en otra página de esta misma pestaña.
+  const restore = () => {
+    const saved = session.get();
+    const sede = saved && [...SEDES, PAIS].find((item) => item.id === saved.id);
+    if (sede) {
+      byLocation = saved.byLocation;
+      closeGate();
+      apply(sede, byLocation ? 'Sede más cercana' : 'Tu sede');
+    } else if (!READING) {
+      current = null;
+      showGate();
+    }
+  };
+  // Al actualizar la página se olvida la sede y se vuelve a pedir.
+  if (!READING && performance.getEntriesByType('navigation')[0]?.type === 'reload') session.clear();
+  window.addEventListener('pageshow', (event) => { if (event.persisted) restore(); });
+  restore();
 })();

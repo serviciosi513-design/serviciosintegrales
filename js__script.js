@@ -461,7 +461,14 @@ if (inquiryForm) {
     const service = String(formData.get('service') || '').trim();
     const message = String(formData.get('message') || '').trim();
     const lines = [
-      'Hola, quiero recibir orientación sobre seguridad social.',
+      'Hola, quiero recibir información sobre ' + ({
+        'Traslado de EPS': 'traslado de EPS',
+        'Afiliación a EPS': 'afiliación a EPS',
+        'Afiliación y asesoría en ARL': 'ARL',
+        'Orientación en pensiones': 'orientación en pensiones',
+        'Cajas de compensación familiar': 'cajas de compensación familiar',
+        'Colombianos en el exterior': 'servicios para colombianos en el exterior'
+      }[service] || 'seguridad social') + '.',
       'Nombre: ' + name,
       'Trámite de interés: ' + service,
       message ? 'Consulta: ' + message : ''
