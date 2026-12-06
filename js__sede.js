@@ -5,10 +5,10 @@
   // Si la sede más cercana está a más de MAX_KM, el usuario elige.
   const SEDES = [
     { id: 'armenia-norte', map: 'https://maps.app.goo.gl/wyiJF9q3mJzUWV769', address: 'Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío', name: 'Armenia · Norte', phone: '3160657164', lat: 4.5430, lng: -75.6621 },
-    { id: 'armenia-centro', map: 'https://www.google.com/maps/dir/?api=1&destination=Calle%2018%20%23%2013-25%2C%20Local%2018%2C%20Armenia%2C%20Quind%C3%ADo%2C%20Colombia', address: 'Calle 18 #13-25, Local 18, Armenia, Quindío', name: 'Armenia · Centro', phone: '3215944976', lat: 4.5350, lng: -75.6740 },
+    { id: 'armenia-centro', map: 'https://maps.app.goo.gl/kBPFCaAg5a14Bx8N7?g_st=ic', address: 'Calle 18 #13-25, Local 18, Armenia, Quindío', name: 'Armenia · Centro', phone: '3215944976', lat: 4.5350, lng: -75.6740 },
     { id: 'pereira', map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9', address: 'Calle 19 #5-73, Local 207B, Centro Empresarial Plazoleta, Pereira, Risaralda', name: 'Pereira', phone: '3219506736', lat: 4.8156, lng: -75.6937 },
     { id: 'manizales', map: 'https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6', address: 'Carrera 22 #29-29, Centro Comercial Parque Caldas, Local PB7, Manizales', name: 'Manizales', phone: '3246702676', lat: 5.0682, lng: -75.5128 },
-    { id: 'itagui', map: 'https://www.google.com/maps/dir/?api=1&destination=Cra.%2052D%20%23%2076-67%2C%20Local%201173%2C%20Centro%20Comercial%20Platino%20Plaza%2C%20Itag%C3%BC%C3%AD%2C%20Antioquia%2C%20Colombia', address: 'Cra. 52D #76-67, Local 1173, Centro Comercial Platino Plaza, Itagüí', name: 'Itagüí', phone: '3044382174', lat: 6.1879, lng: -75.5972 },
+    { id: 'itagui', map: 'https://maps.app.goo.gl/6SEycFaKD1zyuzig7?g_st=ic', address: 'Cra. 52D #76-67, Local 1173, Centro Comercial Platino Plaza, Itagüí', name: 'Itagüí', phone: '3044382174', lat: 6.1879, lng: -75.5972 },
     { id: 'bogota', map: 'https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7', address: 'Transversal 80A #65J-15 Sur, Local 207, segundo piso, Bogotá', name: 'Bogotá', phone: '3042838902', lat: 4.6057, lng: -74.1875 }
   ];
   // Opción general: usa el teléfono principal de Armenia.

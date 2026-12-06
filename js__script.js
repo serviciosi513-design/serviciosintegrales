@@ -580,7 +580,7 @@ if (parallaxScene) {
       phone: '+573044382174',
       displayPhone: '304 438 2174',
       whatsapp: 'https://wa.me/573044382174',
-      map: 'https://www.google.com/maps/dir/?api=1&destination=Cra.%2052D%20%23%2076-67%2C%20Local%201173%2C%20Centro%20Comercial%20Platino%20Plaza%2C%20Itag%C3%BC%C3%AD%2C%20Antioquia%2C%20Colombia',
+      map: 'https://maps.app.goo.gl/6SEycFaKD1zyuzig7?g_st=ic',
       image: 'assets__locations__sede-itagui.jpg',
       imageAlt: 'Fachada de la sede de Itagüí'
     },
@@ -620,7 +620,7 @@ if (parallaxScene) {
       phone: '+573215944976',
       displayPhone: '321 594 4976',
       whatsapp: 'https://wa.me/573215944976',
-      map: 'https://www.google.com/maps/dir/?api=1&destination=Calle%2018%20%23%2013-25%2C%20Local%2018%2C%20Armenia%2C%20Quind%C3%ADo%2C%20Colombia',
+      map: 'https://maps.app.goo.gl/kBPFCaAg5a14Bx8N7?g_st=ic',
       image: 'assets__locations__sede-armenia-centro.jpg',
       imageAlt: 'Fachada de la sede Armenia Centro'
     }
