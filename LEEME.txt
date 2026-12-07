@@ -6,10 +6,11 @@ Sitio estático listo para publicar (GitHub Pages u otro hosting).
 
 - index.html: página principal (debe quedar en la raíz).
 - html__*.html: páginas de servicios e información legal.
-- css__*.css: hojas de estilo.
-- js__script.js y js__sede.js: interacciones y selección de sede.
+- css__*.css: hojas de estilo (css__motion.css = capa de animaciones del inicio).
+- js__script.js y js__sede.js: interacciones y selección de sede. js__motion.js: animaciones extra del inicio (se quita borrando su <script> y su <link> en index.html).
 - assets__*: imágenes, logos, video y recursos visuales.
-- favicon.ico y robots.txt.
+- favicon.ico, robots.txt y sitemap.xml (para Google).
+- poner-dominio.js: cambia el dominio de ejemplo por el real (ver abajo).
 
 ## Ver en tu computador (opcional)
 
@@ -18,3 +19,15 @@ Con Node.js instalado, haz doble clic en iniciar-pagina.bat y se abre http://loc
 ## Publicar
 
 Sube todo el contenido de esta carpeta al repositorio. En GitHub: Settings → Pages, elige la rama y la carpeta raíz (/(root)).
+
+## Antes de publicar: poner tu dominio (importante para Google)
+
+Los archivos traen el dominio de ejemplo https://TU-DOMINIO.com en canonical, vistas previas,
+datos estructurados, sitemap.xml y robots.txt. Cámbialo por el real con Node.js:
+
+    node poner-dominio.js https://www.tudominio.com
+
+Después:
+1. Registra el sitio en Google Search Console (search.google.com/search-console).
+2. Envía https://www.tudominio.com/sitemap.xml en la sección "Sitemaps".
+3. Crea un perfil de Google Business Profile para cada sede.

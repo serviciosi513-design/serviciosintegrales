@@ -18,30 +18,211 @@
   <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@500;600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "SERVICIOS INTEGRALES",
-    "description": "Asesoría y orientación personalizada en trámites del Sistema de Seguridad Social Integral en Colombia: afiliaciones a EPS, traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
-    "telephone": "+573160657164",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío",
-      "addressLocality": "Armenia",
-      "addressRegion": "Quindío",
-      "addressCountry": "CO"
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://TU-DOMINIO.com/#organizacion",
+      "name": "SERVICIOS INTEGRALES",
+      "url": "https://TU-DOMINIO.com/",
+      "logo": "https://TU-DOMINIO.com/assets__logo-corporativo-simbolo.png",
+      "sameAs": [
+        "https://www.facebook.com/share/1E1oP3e6bo/",
+        "https://www.instagram.com/servicios_integrales.__",
+        "https://www.tiktok.com/@afiliacionsalud"
+      ]
     },
-    "areaServed": { "@type": "City", "name": "Armenia" },
-    "priceRange": "$$"
-  }
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://TU-DOMINIO.com/#sede-armenia-norte",
+      "name": "SERVICIOS INTEGRALES · Armenia Norte",
+      "description": "Asesoría y orientación en afiliaciones y traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
+      "url": "https://TU-DOMINIO.com/",
+      "image": "https://TU-DOMINIO.com/assets__og-imagen.jpg",
+      "telephone": "+573160657164",
+      "parentOrganization": {
+        "@id": "https://TU-DOMINIO.com/#organizacion"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle 1A Norte #12-32, Edificio 1A, Local 1A-2",
+        "addressLocality": "Armenia",
+        "addressRegion": "Quindío",
+        "addressCountry": "CO"
+      },
+      "hasMap": "https://maps.app.goo.gl/wyiJF9q3mJzUWV769",
+      "areaServed": {
+        "@type": "City",
+        "name": "Armenia"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://TU-DOMINIO.com/#sede-armenia-centro",
+      "name": "SERVICIOS INTEGRALES · Armenia Centro",
+      "description": "Asesoría y orientación en afiliaciones y traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
+      "url": "https://TU-DOMINIO.com/",
+      "image": "https://TU-DOMINIO.com/assets__og-imagen.jpg",
+      "telephone": "+573215944976",
+      "parentOrganization": {
+        "@id": "https://TU-DOMINIO.com/#organizacion"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle 18 #13-25, Local 18",
+        "addressLocality": "Armenia",
+        "addressRegion": "Quindío",
+        "addressCountry": "CO"
+      },
+      "hasMap": "https://maps.app.goo.gl/kBPFCaAg5a14Bx8N7",
+      "areaServed": {
+        "@type": "City",
+        "name": "Armenia"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://TU-DOMINIO.com/#sede-bogota",
+      "name": "SERVICIOS INTEGRALES · Bogotá",
+      "description": "Asesoría y orientación en afiliaciones y traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
+      "url": "https://TU-DOMINIO.com/",
+      "image": "https://TU-DOMINIO.com/assets__og-imagen.jpg",
+      "telephone": "+573042838902",
+      "parentOrganization": {
+        "@id": "https://TU-DOMINIO.com/#organizacion"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Transversal 80A #65J-15 Sur, Local 207, segundo piso",
+        "addressLocality": "Bogotá",
+        "addressRegion": "Bogotá D.C.",
+        "addressCountry": "CO"
+      },
+      "hasMap": "https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7",
+      "areaServed": {
+        "@type": "City",
+        "name": "Bogotá"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://TU-DOMINIO.com/#sede-itagui",
+      "name": "SERVICIOS INTEGRALES · Itagüí",
+      "description": "Asesoría y orientación en afiliaciones y traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
+      "url": "https://TU-DOMINIO.com/",
+      "image": "https://TU-DOMINIO.com/assets__og-imagen.jpg",
+      "telephone": "+573044382174",
+      "parentOrganization": {
+        "@id": "https://TU-DOMINIO.com/#organizacion"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Cra. 52D #76-67, Local 1173, Centro Comercial Platino Plaza",
+        "addressLocality": "Itagüí",
+        "addressRegion": "Antioquia",
+        "addressCountry": "CO"
+      },
+      "hasMap": "https://maps.app.goo.gl/6SEycFaKD1zyuzig7",
+      "areaServed": {
+        "@type": "City",
+        "name": "Itagüí"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://TU-DOMINIO.com/#sede-pereira-centro",
+      "name": "SERVICIOS INTEGRALES · Pereira Centro",
+      "description": "Asesoría y orientación en afiliaciones y traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
+      "url": "https://TU-DOMINIO.com/",
+      "image": "https://TU-DOMINIO.com/assets__og-imagen.jpg",
+      "telephone": "+573148934777",
+      "parentOrganization": {
+        "@id": "https://TU-DOMINIO.com/#organizacion"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle 19 #5-73, Local 207B, Centro Empresarial Plazoleta",
+        "addressLocality": "Pereira",
+        "addressRegion": "Risaralda",
+        "addressCountry": "CO"
+      },
+      "hasMap": "https://maps.app.goo.gl/92WzkqeSgBpE5hQr9",
+      "areaServed": {
+        "@type": "City",
+        "name": "Pereira"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://TU-DOMINIO.com/#sede-pereira-dosquebradas",
+      "name": "SERVICIOS INTEGRALES · Pereira - Dosquebradas",
+      "description": "Asesoría y orientación en afiliaciones y traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
+      "url": "https://TU-DOMINIO.com/",
+      "image": "https://TU-DOMINIO.com/assets__og-imagen.jpg",
+      "telephone": "+573219506736",
+      "parentOrganization": {
+        "@id": "https://TU-DOMINIO.com/#organizacion"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Dosquebradas",
+        "addressLocality": "Dosquebradas",
+        "addressRegion": "Risaralda",
+        "addressCountry": "CO"
+      },
+      "hasMap": "https://maps.app.goo.gl/ktZg7KK5QaWG3NHs5",
+      "areaServed": {
+        "@type": "City",
+        "name": "Dosquebradas"
+      }
+    },
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://TU-DOMINIO.com/#sede-manizales",
+      "name": "SERVICIOS INTEGRALES · Manizales",
+      "description": "Asesoría y orientación en afiliaciones y traslados de EPS, ARL, pensiones y cajas de compensación familiar.",
+      "url": "https://TU-DOMINIO.com/",
+      "image": "https://TU-DOMINIO.com/assets__og-imagen.jpg",
+      "telephone": "+573246702676",
+      "parentOrganization": {
+        "@id": "https://TU-DOMINIO.com/#organizacion"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Carrera 22 #29-29, Local PB7, Centro Comercial Parque Caldas",
+        "addressLocality": "Manizales",
+        "addressRegion": "Caldas",
+        "addressCountry": "CO"
+      },
+      "hasMap": "https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6",
+      "areaServed": {
+        "@type": "City",
+        "name": "Manizales"
+      }
+    }
+  ]
+}
   </script>
   <link rel="stylesheet" href="css__styles.css">
+  <link rel="stylesheet" href="css__motion.css">
+  <link rel="canonical" href="https://TU-DOMINIO.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:site_name" content="Servicios Integrales">
+  <meta property="og:url" content="https://TU-DOMINIO.com/">
+  <meta property="og:image" content="https://TU-DOMINIO.com/assets__og-imagen.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Servicios Integrales: asesoría en EPS, ARL, pensiones y cajas de compensación">
+  <meta name="twitter:title" content="Servicios Integrales | Afiliaciones EPS y ARL en Armenia">
+  <meta name="twitter:description" content="Servicios Integrales en Armenia, Quindío. Orientación en traslados y afiliaciones a EPS, ARL, pensiones y cajas de compensación familiar.">
+  <meta name="twitter:image" content="https://TU-DOMINIO.com/assets__og-imagen.jpg">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span></span></div>
   <header class="site-header">
     <a class="brand header-brand-lockup" href="#inicio" aria-label="Servicios Integrales, ir al inicio">
-      <span class="header-brand-mark"><span class="header-brand-glow"></span><img class="header-corporate-symbol" src="assets__logo-corporativo-simbolo.png" alt=""><img class="header-corporate-wordmark" src="assets__logo-corporativo-palabra.png" alt="Servicios Integrales"></span>
+      <span class="header-brand-mark"><span class="header-brand-glow"></span><img class="header-corporate-symbol" src="assets__logo-corporativo-simbolo.png" alt=""><img class="header-corporate-wordmark" src="assets__logo-corporativo-palabra.webp" alt="Servicios Integrales"></span>
     </a>
     <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
     <nav class="main-nav" aria-label="Navegación principal"><a class="nav-trigger" href="html__traslados-eps-armenia.html">Traslados EPS</a><a class="nav-trigger" href="html__afiliacion-eps-armenia.html">Afiliación a EPS</a><a class="nav-trigger" href="html__afiliacion-arl-armenia.html">ARL</a><a class="nav-trigger" href="html__afiliacion-pension-armenia.html">Pensiones</a><a class="nav-trigger" href="html__caja-compensacion-armenia.html">Cajas de compensación</a></nav>
@@ -121,7 +302,7 @@
             <a class="location-showcase-card location-armenia-centro" href="https://maps.app.goo.gl/kBPFCaAg5a14Bx8N7?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Armenia Centro en Google Maps"><img src="assets__locations__sede-armenia-centro.jpg" alt="Sede Armenia Centro" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Armenia Centro</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
             <a class="location-showcase-card location-bogota" href="https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Bogotá en Google Maps"><img src="assets__locations__sede-bogota.jpg" alt="Sede Bogotá" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Bogotá</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
             <a class="location-showcase-card" href="https://maps.app.goo.gl/6SEycFaKD1zyuzig7?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Itagüí en Google Maps"><img src="assets__locations__sede-itagui.jpg" alt="Sede Itagüí" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Itagüí</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
-            <a class="location-showcase-card" href="https://maps.app.goo.gl/92WzkqeSgBpE5hQr9" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Pereira Centro en Google Maps"><img src="assets__locations__sede-pereira.png" alt="Sede Pereira Centro" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira Centro</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://maps.app.goo.gl/92WzkqeSgBpE5hQr9" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Pereira Centro en Google Maps"><img src="assets__locations__sede-pereira.webp" alt="Sede Pereira Centro" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira Centro</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
             <a class="location-showcase-card location-pereira-dosquebradas" href="https://maps.app.goo.gl/ktZg7KK5QaWG3NHs5?g_st=ic" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Pereira - Dosquebradas en Google Maps"><img src="assets__locations__sede-pereira-dosquebradas.jpg" alt="Sede Pereira - Dosquebradas" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira - Dosquebradas</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
             <a class="location-showcase-card" href="https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6" target="_blank" rel="noopener noreferrer" aria-label="Abrir ubicación de Manizales en Google Maps"><img src="assets__locations__sede-manizales.jpg" alt="Sede Manizales" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Manizales</strong><span>Ver ubicación <b aria-hidden="true">↗</b></span></span></a>
           </div>
@@ -130,7 +311,7 @@
             <a class="location-showcase-card location-armenia-centro" href="https://maps.app.goo.gl/kBPFCaAg5a14Bx8N7?g_st=ic" tabindex="-1"><img src="assets__locations__sede-armenia-centro.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Armenia Centro</strong><span>Ver ubicación <b>↗</b></span></span></a>
             <a class="location-showcase-card location-bogota" href="https://maps.app.goo.gl/8D7ET8e8AxB8oQTp7" tabindex="-1"><img src="assets__locations__sede-bogota.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Bogotá</strong><span>Ver ubicación <b>↗</b></span></span></a>
             <a class="location-showcase-card" href="https://maps.app.goo.gl/6SEycFaKD1zyuzig7?g_st=ic" tabindex="-1"><img src="assets__locations__sede-itagui.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Itagüí</strong><span>Ver ubicación <b>↗</b></span></span></a>
-            <a class="location-showcase-card" href="https://maps.app.goo.gl/92WzkqeSgBpE5hQr9" tabindex="-1"><img src="assets__locations__sede-pereira.png" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira Centro</strong><span>Ver ubicación <b>↗</b></span></span></a>
+            <a class="location-showcase-card" href="https://maps.app.goo.gl/92WzkqeSgBpE5hQr9" tabindex="-1"><img src="assets__locations__sede-pereira.webp" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira Centro</strong><span>Ver ubicación <b>↗</b></span></span></a>
             <a class="location-showcase-card location-pereira-dosquebradas" href="https://maps.app.goo.gl/ktZg7KK5QaWG3NHs5?g_st=ic" tabindex="-1"><img src="assets__locations__sede-pereira-dosquebradas.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Pereira - Dosquebradas</strong><span>Ver ubicación <b>↗</b></span></span></a>
             <a class="location-showcase-card" href="https://maps.app.goo.gl/5PBJG7VUM5ECJBMe6" tabindex="-1"><img src="assets__locations__sede-manizales.jpg" alt="" loading="lazy" decoding="async"><span class="location-card-copy"><strong>Manizales</strong><span>Ver ubicación <b>↗</b></span></span></a>
           </div>
@@ -234,7 +415,7 @@
               <button class="city-pin pin-itagui" type="button" data-city-select="itagui" aria-pressed="false"><img class="city-pin-photo" src="assets__locations__sede-itagui.jpg" alt="" aria-hidden="true"><span>Itagüí</span></button>
               <button class="city-pin pin-bogota" type="button" data-city-select="bogota" aria-pressed="false"><img class="city-pin-photo" src="assets__locations__sede-bogota.jpg" alt="" aria-hidden="true"><span>Bogotá</span></button>
               <button class="city-pin pin-manizales" type="button" data-city-select="manizales" aria-pressed="false"><img class="city-pin-photo" src="assets__locations__sede-manizales.jpg" alt="" aria-hidden="true"><span>Manizales</span></button>
-              <button class="city-pin pin-pereira" type="button" data-city-select="pereira" aria-pressed="false"><img class="city-pin-photo" src="assets__locations__sede-pereira.png" alt="" aria-hidden="true"><span>Pereira Centro</span></button>
+              <button class="city-pin pin-pereira" type="button" data-city-select="pereira" aria-pressed="false"><img class="city-pin-photo" src="assets__locations__sede-pereira.webp" alt="" aria-hidden="true"><span>Pereira Centro</span></button>
               <button class="city-pin pin-dosquebradas" type="button" data-city-select="dosquebradas" aria-pressed="false"><img class="city-pin-photo" src="assets__locations__sede-pereira-dosquebradas.jpg" alt="" aria-hidden="true"><span>Pereira - Dosquebradas</span></button>
               <button class="city-pin pin-armenia-centro" type="button" data-city-select="armenia-centro" aria-pressed="false"><img class="city-pin-photo" src="assets__locations__sede-armenia-centro.jpg" alt="" aria-hidden="true"><span>Armenia Centro</span></button>
               <button class="city-pin pin-armenia-norte is-selected" type="button" data-city-select="armenia-norte" aria-pressed="true"><img class="city-pin-photo" src="assets__locations__sede-armenia-norte.jpg" alt="" aria-hidden="true"><span>Armenia Norte</span></button>
@@ -268,7 +449,7 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-main"><div class="footer-about"><a class="brand footer-brand" href="#inicio"><img class="brand-logo" src="assets__logo-corporativo.png" alt="Logo de Servicios Integrales"></a><p>Orientación y acompañamiento en trámites relacionados con la seguridad social. Asesoría clara y personalizada para trabajadores y familias.</p><p class="disclaimer">SERVICIOS INTEGRALES es un establecimiento de asesoría independiente. No somos una EPS, ARL ni entidad pública. La orientación no garantiza aprobación ni resultados de trámites.</p></div>
+    <div class="footer-main"><div class="footer-about"><a class="brand footer-brand" href="#inicio"><img class="brand-logo" src="assets__logo-corporativo.webp" alt="Logo de Servicios Integrales"></a><p>Orientación y acompañamiento en trámites relacionados con la seguridad social. Asesoría clara y personalizada para trabajadores y familias.</p><p class="disclaimer">SERVICIOS INTEGRALES es un establecimiento de asesoría independiente. No somos una EPS, ARL ni entidad pública. La orientación no garantiza aprobación ni resultados de trámites.</p></div>
       <div><h3>Servicios de orientación</h3><a href="html__traslados-eps-armenia.html">Traslados de EPS</a><a href="html__afiliacion-eps-armenia.html">Afiliaciones a EPS</a><a href="html__afiliacion-arl-armenia.html">Afiliación y asesoría en ARL</a><a href="html__afiliacion-pension-armenia.html">Afiliación y asesoría en pensiones</a><a href="html__caja-compensacion-armenia.html">Cajas de compensación familiar</a><a href="#servicios">Ver catálogo general de servicios →</a></div>
       <div><h3>Información legal</h3><a href="html__politica-tratamiento-datos.html">Política de Tratamiento de Datos Personales</a><a href="html__aviso-privacidad.html">Aviso de Privacidad</a><a href="html__terminos-condiciones.html">Términos y Condiciones</a></div>
       <div><h3>Sede y contacto</h3><p>Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío<br>Primer piso · Armenia, Quindío</p><p>Calle 1A Norte #12-32, Edificio 1A, Local 1A-2, Armenia, Quindío</p><a href="tel:+573160657164">316 065 7164</a><a href="https://wa.me/573160657164?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20SERVICIOS%20INTEGRALES." target="_blank" rel="noopener noreferrer">WhatsApp: 316 065 7164</a><a href="https://maps.app.goo.gl/wyiJF9q3mJzUWV769" target="_blank" rel="noopener noreferrer">Cómo llegar (Google Maps) →</a><h3 class="footer-social-heading">Síguenos</h3><div class="footer-socials"><a href="https://www.tiktok.com/@afiliacionsalud?is_from_webapp=1&amp;sender_device=pc" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://www.instagram.com/servicios_integrales.__?hvrq=Z2ExZnRqYmF3a2w4" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/share/1E1oP3e6bo/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a></div></div>
@@ -283,7 +464,7 @@
       <svg class="assistant-greeting-tail" viewBox="0 0 10 16" aria-hidden="true"><path d="M0 2L10 8L0 14V2Z"/></svg>
     </a>
     <a class="assistant-avatar" href="https://wa.me/573160657164?text=Hola%2C%20quiero%20hablar%20con%20Integra%20sobre%20seguridad%20social." target="_blank" rel="noopener noreferrer" aria-label="Hablar con Integra en WhatsApp">
-      <img class="chatbot-mascot-image" src="assets__asistente-oso-claro.gif" data-theme-light="assets__asistente-oso-claro.gif" data-theme-dark="assets__asistente-oso-oscuro.gif" alt="Asistente Bot de orientación en seguridad social">
+      <img class="chatbot-mascot-image" src="assets__asistente-oso-claro.webp" data-theme-light="assets__asistente-oso-claro.webp" data-theme-dark="assets__asistente-oso-oscuro.webp" alt="Asistente Bot de orientación en seguridad social">
     </a>
     <a class="assistant-whatsapp" href="https://wa.me/573160657164?text=Hola%2C%20quiero%20recibir%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20SERVICIOS%20INTEGRALES." target="_blank" rel="noopener noreferrer" aria-label="Escríbenos por WhatsApp">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.2A12.4 12.4 0 0 0 5.3 21.9L4 28l6.3-1.6A12.4 12.4 0 1 0 16 3.2Zm0 22.4a10 10 0 0 1-5.1-1.4l-.4-.2-3.7 1 .9-3.6-.3-.4A10 10 0 1 1 16 25.6Zm5.5-7.5c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.4 0-.5.1-.7l.5-.5.3-.5c.1-.2 0-.4 0-.5s-.7-1.7-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1.1 1.1-1.1 2.6 1.1 3 1.3 3.2c.1.2 2.2 3.4 5.4 4.7.8.4 1.5.6 2 .7.8.2 1.6.2 2.2.1.7-.1 1.8-.8 2.1-1.5.3-.8.3-1.4.2-1.5s-.3-.3-.6-.4Z"/></svg>
@@ -296,7 +477,7 @@
       <a href="https://www.facebook.com/share/1E1oP3e6bo/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.8l.4-3.1h-3.2v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4Z"/></svg><span>Facebook</span></a>
     </nav>
   </aside>
-  <script src="js__script.js"></script><script src="js__sede.js"></script>
+  <script src="js__script.js"></script><script src="js__sede.js"></script><script src="js__motion.js"></script>
 </body>
 </html>
 

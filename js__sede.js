@@ -31,6 +31,8 @@
   let current = null;
   let byLocation = false; // la sede actual salió de la ubicación del dispositivo
   let gate = null;
+  let interestArmed = false;
+  const GATE_DELAY = 700; // milisegundos entre el primer scroll o toque y la tarjeta
 
   const pretty = (p) => `${p.slice(0, 3)} ${p.slice(3, 6)} ${p.slice(6)}`;
   const distance = (a, b) => {
@@ -116,6 +118,14 @@
     #sede-gate .gate-main{background:#195cc4;color:#fff;cursor:pointer}
     #sede-gate :disabled{opacity:.45;cursor:not-allowed}
     #sede-gate .gate-cancel{display:block;margin:0 auto;border:0;background:none;color:#195cc4;font:700 13px Inter,Arial,sans-serif;text-decoration:underline;cursor:pointer}
+    #sede-gate.is-card{position:fixed;inset:0;margin:auto;height:fit-content;width:min(420px,calc(100% - 32px));max-height:min(86vh,680px);padding:18px 18px 14px;border-radius:20px;z-index:2147483000;box-shadow:0 26px 60px -12px #0b1c3877,0 0 0 1px #195cc426;animation:gateCardIn .6s cubic-bezier(.2,.9,.2,1) both}
+    #sede-gate.is-card h2{font-size:17px;text-align:left;margin-bottom:6px}
+    #sede-gate.is-card p{text-align:left;font-size:12.5px;margin:0 0 8px}
+    #sede-gate.is-card .gate-data{max-height:72px;font-size:11.5px;padding:9px}
+    #sede-gate.is-card .gate-check{margin:10px 0;font-size:12.5px}
+    #sede-gate.is-card select,#sede-gate.is-card .gate-main{padding:10px;margin:4px 0 8px}
+    @keyframes gateCardIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+    @media(max-width:560px){#sede-gate.is-card{inset:0;margin:auto;width:calc(100% - 24px);max-height:84vh;padding:16px 16px 14px}#sede-gate.is-card h2{font-size:15.5px}#sede-gate.is-card>p:not(.gate-msg){display:none}#sede-gate.is-card .gate-data{max-height:52px;font-size:11px;padding:7px 9px}#sede-gate.is-card .gate-check{margin:8px 0;font-size:12px}#sede-gate.is-card label[for=gate-select]{font-size:12px}#sede-gate.is-card select,#sede-gate.is-card .gate-main{padding:9px;margin:3px 0 6px;font-size:13px}}
     @media(max-width:480px){#sede-gate{padding:18px 16px;font-size:13px}#sede-gate h2{font-size:19px}}
     @media(max-height:620px){#sede-gate{padding:14px 18px}#sede-gate h2{font-size:18px}#sede-gate .gate-data{max-height:100px}#sede-gate .gate-check{margin:8px 0}#sede-gate select,#sede-gate .gate-main{padding:8px;margin:4px 0 8px}}`;
   document.head.append(style);
@@ -163,11 +173,16 @@
     document.documentElement.style.overflow = '';
   }
 
-  function showGate({ cancellable = false, after } = {}) {
-    if (gate) return;
+  function showGate({ cancellable = false, after, card = false } = {}) {
+    if (gate) {
+      // Si la tarjeta de entrada está abierta y la persona intenta contactar, pasa a diálogo completo.
+      if (gate.classList.contains('is-card') && !card) closeGate();
+      else return;
+    }
     const base = location.pathname.endsWith('/') ? '' : './';
     gate = document.createElement('dialog');
     gate.id = 'sede-gate';
+    if (card) gate.classList.add('is-card');
     gate.setAttribute('aria-labelledby', 'sede-gate-title');
     gate.innerHTML = `
       <h2 id="sede-gate-title">Bienvenido a SERVICIOS INTEGRALES</h2>
@@ -247,9 +262,15 @@
       event.preventDefault();
       if (cancellable) closeGate();
     });
-    element.addEventListener('close', () => { if (gate === element) element.showModal(); });
-    document.documentElement.style.overflow = 'hidden';
-    element.showModal();
+    element.addEventListener('close', () => { if (gate === element) (card ? element.show() : element.showModal()); });
+    if (card) {
+      // Tarjeta inferior: la página sigue visible y se puede recorrer mientras tanto.
+      element.show();
+      if (element.contains(document.activeElement)) document.activeElement.blur(); // sin recuadro de enfoque al aparecer
+    } else {
+      document.documentElement.style.overflow = 'hidden';
+      element.showModal();
+    }
   }
 
   bar.addEventListener('click', (event) => {
@@ -302,7 +323,21 @@
       apply(sede, byLocation ? 'Sede más cercana' : 'Tu sede');
     } else if (!READING) {
       current = null;
-      showGate();
+      // La tarjeta de entrada aparece solo cuando la persona muestra interés en la página
+      // (hace scroll o toca algo). Es igual para todos los visitantes; si antes tocan
+      // "contactar", se muestra de inmediato.
+      if (!interestArmed) {
+        interestArmed = true;
+        const events = ['scroll', 'wheel', 'touchmove', 'pointerdown', 'keydown'];
+        const onInterest = (event) => {
+          if (event.type === 'scroll' && (window.scrollY || 0) < 120) return;
+          if (event.target && event.target.closest && event.target.closest('#sede-gate, .sede-bar')) return;
+          events.forEach((name) => window.removeEventListener(name, onInterest, true));
+          interestArmed = false;
+          window.setTimeout(() => { if (!current && !gate) showGate({ card: true }); }, GATE_DELAY);
+        };
+        events.forEach((name) => window.addEventListener(name, onInterest, { capture: true, passive: true }));
+      }
     }
   };
   // Al actualizar la página se olvida la sede y se vuelve a pedir.

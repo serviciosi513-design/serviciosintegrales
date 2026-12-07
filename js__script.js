@@ -603,7 +603,7 @@ if (parallaxScene) {
       displayPhone: '314 893 4777',
       whatsapp: 'https://wa.me/573148934777',
       map: 'https://maps.app.goo.gl/92WzkqeSgBpE5hQr9',
-      image: 'assets__locations__sede-pereira.png',
+      image: 'assets__locations__sede-pereira.webp',
       imageAlt: 'Fachada de la sede Pereira Centro'
     },
     dosquebradas: {
